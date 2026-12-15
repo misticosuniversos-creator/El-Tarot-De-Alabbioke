@@ -3,307 +3,452 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Horóscopo Diario — Tarot</title>
+  <title>El Tarot de Alabbioke — Horóscopo y Oráculo</title>
   <style>
     :root {
-      --bg: #0f0d1a;
-      --card-bg: #1b172b;
-      --text: #f5f2ff;
-      --muted: #b7aed4;
-      --accent: #d4af37;
+      --bg-deep: #070913;
+      --card-bg: rgba(16, 20, 38, 0.84);
+      --gold: #e5b85c;
+      --gold-soft: rgba(229, 184, 92, 0.28);
+      --text: #f4f1ea;
+      --muted: #b8b3c8;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      margin: 0;
-      padding: 24px 16px 48px;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       color: var(--text);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at top, rgba(229, 184, 92, 0.14), transparent 55%),
+        linear-gradient(to bottom, rgba(7, 9, 19, 0.72), rgba(7, 9, 19, 0.92)),
+        url('portada.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 28px 16px 64px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .estrellas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1.5px 1.5px at 28% 72%, rgba(229,184,92,0.8), transparent),
+        radial-gradient(2px 2px at 46% 32%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 64% 84%, rgba(255,255,255,0.75), transparent),
+        radial-gradient(2px 2px at 81% 24%, rgba(229,184,92,0.85), transparent),
+        radial-gradient(1.5px 1.5px at 91% 63%, rgba(255,255,255,0.7), transparent);
+      z-index: 0;
+    }
+
+    .contenedor {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
       text-align: center;
+      margin-bottom: 24px;
     }
 
-    h1 {
-      margin: 0 0 8px;
-      color: var(--accent);
+    .portada-banner {
+      max-width: 260px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--gold-soft);
+      box-shadow: 0 0 24px rgba(229, 184, 92, 0.16);
     }
 
-    p.sub {
-      margin: 0 0 24px;
-      color: var(--muted);
-    }
-
-    .controls {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
-
-    button {
-      background: var(--accent);
-      color: #15121e;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    button.secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .spread {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 18px;
-      max-width: 760px;
-      margin: 0 auto 36px;
-    }
-
-    .tarot-card {
-      background: var(--card-bg);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .position {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .tarot-card img {
-      width: 100%;
-      max-width: 210px;
-      aspect-ratio: 2 / 3.4;
-      object-fit: cover;
-      border-radius: 10px;
+    .portada-banner img {
       display: block;
-      margin: 0 auto 10px;
-      background: #120f1d;
+      width: 100%;
+      height: auto;
     }
 
-    .card-name {
-      font-weight: 600;
+    header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
       font-size: 1rem;
     }
 
-    .gallery-section {
-      max-width: 960px;
-      margin: 24px auto 0;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 26px;
     }
 
-    .gallery-section h2 {
-      font-size: 1.1rem;
-      margin-bottom: 14px;
+    .tab-btn, .btn-tienda {
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--gold-soft);
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .tab-btn.activa, .tab-btn:hover {
+      border-color: var(--gold);
+      background: rgba(229, 184, 92, 0.18);
+      color: var(--gold);
+    }
+
+    .btn-tienda {
+      background: var(--gold);
+      color: #12100a;
+      font-weight: 600;
+      border-color: var(--gold);
+    }
+
+    .seccion { display: none; }
+    .seccion.activa { display: block; }
+
+    .grid-signos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .signo-card {
+      background: var(--card-bg);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .signo-card:hover, .signo-card.seleccionado {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(229, 184, 92, 0.2);
+    }
+
+    .signo-card img {
+      width: 68px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 0 auto 8px;
+      display: block;
+      border: 1px solid var(--gold-soft);
+    }
+
+    .signo-nombre {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--gold);
+    }
+
+    .signo-fechas {
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 12px;
-    }
-
-    .thumb {
+    .panel {
       background: var(--card-bg);
-      border-radius: 10px;
-      padding: 8px;
-      font-size: 0.75rem;
+      border: 1px solid var(--gold-soft);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(6px);
     }
 
-    .thumb img {
-      width: 100%;
-      aspect-ratio: 2 / 3.4;
-      object-fit: cover;
-      border-radius: 6px;
-      display: block;
+    .panel h2 {
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-size: 1.35rem;
+    }
+
+    .bloque-detalle {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .bloque-detalle h3 {
+      font-size: 1rem;
+      color: var(--gold);
       margin-bottom: 6px;
+    }
+
+    .bloque-detalle p {
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 0.96rem;
+    }
+
+    .acciones-panel {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .precio-tag {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
     }
   </style>
 </head>
 <body>
-  <h1>Horóscopo Diario</h1>
-  <p class="sub">Tirada rápida con las cartas de tu mazo</p>
+  <div class="estrellas"></div>
 
-  <div class="controls">
-    <button type="button" id="btn-one">Carta del día</button>
-    <button type="button" id="btn-three">Tirada de 3 cartas</button>
-    <button type="button" class="secondary" id="btn-gallery">Mostrar / ocultar mazo</button>
+  <div class="contenedor">
+    <header>
+      <div class="portada-banner">
+        <img src="portada.jpg" alt="Portada — El Tarot de Alabbioke" onerror="this.parentElement.style.display='none'" />
+      </div>
+      <h1>El Tarot de Alabbioke</h1>
+      <p>Escucha la voz del universo — Consejo diario, guía del mes y tiradas</p>
+    </header>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn activa" data-tab="diario">Signos y Consejo del Día</button>
+      <button class="tab-btn" data-tab="mensual">Horóscopo Mensual</button>
+      <button class="tab-btn" data-tab="tirada3">Tirada de 3 Cartas</button>
+      <a class="btn-tienda" href="https://shop.misticosuniversos.com" target="_blank" rel="noopener">Ir a la Tienda</a>
+    </nav>
+
+    <section id="diario" class="seccion activa">
+      <div class="grid-signos" id="gridSignos"></div>
+
+      <div class="panel" id="detalleSigno">
+        <h2 id="tituloSigno">Pulsa tu signo zodiacal</h2>
+        <p id="subtituloSigno" style="color: var(--muted);">Elige un signo arriba para recibir el consejo del día, la energía que defiende y el baño aconsejado.</p>
+
+        <div class="bloque-detalle">
+          <h3>Consejo del día</h3>
+          <p id="textoConsejo">Selecciona cualquiera de los 12 signos para leer su mensaje.</p>
+        </div>
+
+        <div class="bloque-detalle">
+          <h3>Energía / Santo que defiende hoy</h3>
+          <p id="textoDefensor">—</p>
+        </div>
+
+        <div class="bloque-detalle">
+          <h3>Baño aconsejado</h3>
+          <p id="textoBano">—</p>
+        </div>
+
+        <div class="acciones-panel">
+          <a class="btn-tienda" href="https://shop.misticosuniversos.com" target="_blank" rel="noopener">Ver baños y lecturas en la tienda</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="mensual" class="seccion">
+      <div class="panel">
+        <h2>Horóscopo Mensual</h2>
+        <p style="color: var(--muted); margin-bottom: 14px;">Visión general del mes y enfoque por elemento para caminar con claridad.</p>
+        <div class="bloque-detalle">
+          <h3>Fuego (Aries, Leo, Sagitario)</h3>
+          <p>Impulso y movimiento: enfoca tu energía en metas claras y evita actuar desde el apuro.</p>
+        </div>
+        <div class="bloque-detalle">
+          <h3>Tierra (Tauro, Virgo, Capricornio)</h3>
+          <p>Constancia y siembra: ordena lo cotidiano, cuida tu descanso y fortalece lo que estás construyendo.</p>
+        </div>
+        <div class="bloque-detalle">
+          <h3>Aire (Géminis, Libra, Acuario)</h3>
+          <p>Claridad y palabra: comunica con calma, toma acuerdos justos y abre espacio a nuevas ideas.</p>
+        </div>
+        <div class="bloque-detalle">
+          <h3>Agua (Cáncer, Escorpio, Piscis)</h3>
+          <p>Intuición y limpieza emocional: suelta lo que pesa, escucha tu sentir y protege tu paz.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tirada3" class="seccion">
+      <div class="panel">
+        <h2>Tirada Personalizada de 3 Cartas</h2>
+        <p style="line-height: 1.6; margin-bottom: 12px;">
+          Una lectura enfocada en <strong>pasado / raíz</strong>, <strong>presente / situación actual</strong> y <strong>camino / consejo</strong>, con orientación de energía y recomendación de baño según lo que salga en la consulta.
+        </p>
+        <div class="precio-tag">Consulta disponible en tienda</div>
+        <div class="acciones-panel">
+          <a class="btn-tienda" href="https://shop.misticosuniversos.com" target="_blank" rel="noopener">Reservar tirada de 3 cartas</a>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <div class="spread" id="spread"></div>
-
-  <section class="gallery-section" id="gallery-section" hidden>
-    <h2>Revisión del mazo</h2>
-    <div class="gallery" id="gallery"></div>
-  </section>
-
   <script>
-    // Ajusta aquí cualquier nombre si en tu repositorio quedó escrito diferente
-    const MAZO = [
-      { nombre: "El Loco", archivo: "el_loco.png" },
-      { nombre: "El Mago", archivo: "el_mago.png" },
-      { nombre: "La Sacerdotisa", archivo: "la_sacerdotisa.png" },
-      { nombre: "La Emperatriz", archivo: "la_emperatriz.png" },
-      { nombre: "El Emperador", archivo: "el_emperador.png" },
-      { nombre: "El Hierofante", archivo: "el_hierofante.png" },
-      { nombre: "Los Enamorados", archivo: "los_enamorados.png" },
-      { nombre: "El Carro", archivo: "el_carro.png" },
-      { nombre: "La Fuerza", archivo: "la_fuerza.png" },
-      { nombre: "El Ermitaño", archivo: "el_ermitano.png" },
-      { nombre: "La Rueda de la Fortuna", archivo: "la_rueda_de_la_fortuna.png" },
-      { nombre: "La Justicia", archivo: "la_justicia.png" },
-      { nombre: "El Colgado", archivo: "el_colgado.png" },
-      { nombre: "La Muerte", archivo: "la_muerte.png" },
-      { nombre: "La Templanza", archivo: "la_templanza.png" },
-      { nombre: "El Diablo", archivo: "el_diablo.png" },
-      { nombre: "La Torre", archivo: "la_torre.png" },
-      { nombre: "La Estrella", archivo: "la_estrella.png" },
-      { nombre: "La Luna", archivo: "la_luna.png" },
-      { nombre: "El Sol", archivo: "el_sol.png" },
-      { nombre: "El Juicio", archivo: "el_juicio.png" },
-      { nombre: "El Mundo", archivo: "el_mundo.png" },
+    const carpetaSignos = 'signos/';
 
-      // Copas
-      { nombre: "As de Copas", archivo: "as_de_copas.png" },
-      { nombre: "2 de Copas", archivo: "2_de_copas.png" },
-      { nombre: "3 de Copas", archivo: "3_de_copas.png" },
-      { nombre: "4 de Copas", archivo: "4_de_copas.png" },
-      { nombre: "5 de Copas", archivo: "5_de_copas.png" },
-      { nombre: "6 de Copas", archivo: "6_de_copas.png" },
-      { nombre: "7 de Copas", archivo: "7_de_copas.png" },
-      { nombre: "8 de Copas", archivo: "8_de_copas.png" },
-      { nombre: "9 de Copas", archivo: "9_de_copas.png" },
-      { nombre: "10 de Copas", archivo: "10_de_copas.png" },
-      { nombre: "Paje de Copas", archivo: "paje_de_copas.png" },
-      { nombre: "Caballero de Copas", archivo: "caballero_de_copas.png" },
-      { nombre: "Reina de Copas", archivo: "reina_de_copas.png" },
-      { nombre: "Rey de Copas", archivo: "rey_de_copas.png" },
-
-      // Espadas
-      { nombre: "As de Espadas", archivo: "as_de_espadas.png" },
-      { nombre: "2 de Espadas", archivo: "2_de_espadas.png" },
-      { nombre: "3 de Espadas", archivo: "3_de_espadas.png" },
-      { nombre: "4 de Espadas", archivo: "4_de_espadas.png" },
-      { nombre: "5 de Espadas", archivo: "5_de_espadas.png" },
-      { nombre: "6 de Espadas", archivo: "6_de_espadas.png" },
-      { nombre: "7 de Espadas", archivo: "7_de_espadas.png" },
-      { nombre: "8 de Espadas", archivo: "8_de_espadas.png" },
-      { nombre: "9 de Espadas", archivo: "9_de_espadas.png" },
-      { nombre: "10 de Espadas", archivo: "10_de_espadas.png" },
-      { nombre: "Paje de Espadas", archivo: "paje_de_espadas.png" },
-      { nombre: "Caballero de Espadas", archivo: "caballero_de_espadas.png" },
-      { nombre: "Reina de Espadas", archivo: "reina_de_espadas.png" },
-      { nombre: "Rey de Espadas", archivo: "rey_de_espadas.png" },
-
-      // Bastos
-      { nombre: "As de Bastos", archivo: "as_de_bastos.png" },
-      { nombre: "2 de Bastos", archivo: "2_de_bastos.png" },
-      { nombre: "3 de Bastos", archivo: "3_de_bastos.png" },
-      { nombre: "4 de Bastos", archivo: "4_de_bastos.png" },
-      { nombre: "5 de Bastos", archivo: "5_de_bastos.png" },
-      { nombre: "6 de Bastos", archivo: "6_de_bastos.png" },
-      { nombre: "7 de Bastos", archivo: "7_de_bastos.png" },
-      { nombre: "8 de Bastos", archivo: "8_de_bastos.png" },
-      { nombre: "9 de Bastos", archivo: "9_de_bastos.png" },
-      { nombre: "10 de Bastos", archivo: "10_de_bastos.png" },
-      { nombre: "Paje de Bastos", archivo: "paje_de_bastos.png" },
-      { nombre: "Caballero de Bastos", archivo: "caballero_de_bastos.png" },
-      { nombre: "Reina de Bastos", archivo: "reina_de_bastos.png" },
-      { nombre: "Rey de Bastos", archivo: "rey_de_bastos.png" },
-
-      // Oros
-      { nombre: "As de Oros", archivo: "as_de_oros.png" },
-      { nombre: "2 de Oros", archivo: "2_de_oros.png" },
-      { nombre: "3 de Oros", archivo: "3_de_oros.png" },
-      { nombre: "4 de Oros", archivo: "4_de_oros.png" },
-      { nombre: "5 de Oros", archivo: "5_de_oros.png" },
-      { nombre: "6 de Oros", archivo: "6_de_oros.png" },
-      { nombre: "7 de Oros", archivo: "7_de_oros.png" },
-      { nombre: "8 de Oros", archivo: "8_de_oros.png" },
-      { nombre: "9 de Oros", archivo: "9_de_oros.png" },
-      { nombre: "10 de Oros", archivo: "10_de_oros.png" },
-      { nombre: "Paje de Oros", archivo: "paje_de_oros.png" },
-      { nombre: "Caballero de Oros", archivo: "caballero_de_oros.png" },
-      { nombre: "Reina de Oros", archivo: "reina_de_oros.png" },
-      { nombre: "Rey de Oros", archivo: "rey_de_oros.png" }
+    const signos = [
+      {
+        id: 'aries',
+        nombre: 'Aries',
+        fechas: '21 mar – 19 abr',
+        imagen: `${carpetaSignos}aries.jpg`,
+        consejo: 'Avanza con valentía, pero cuida que el impulso no te haga olvidar los detalles importantes.',
+        defensor: 'Energía de fuego y determinación que abre camino ante los obstáculos.',
+        bano: 'Baño de armonización y fuerza con hierbas aromáticas secas para renovar el impulso.'
+      },
+      {
+        id: 'tauro',
+        nombre: 'Tauro',
+        fechas: '20 abr – 20 may',
+        imagen: `${carpetaSignos}tauro.jpg`,
+        consejo: 'Sostén tu ritmo con calma; lo que madura sin prisa se vuelve más firme y duradero.',
+        defensor: 'Energía de estabilidad y abundancia que protege tu espacio y tu bienestar.',
+        bano: 'Baño de serenidad y apertura con hierbas dulces para calmar tensiones.'
+      },
+      {
+        id: 'geminis',
+        nombre: 'Géminis',
+        fechas: '21 may – 20 jun',
+        imagen: `${carpetaSignos}geminis.jpg`,
+        consejo: 'Elige bien tus palabras y no cargues con rumores o dudas que no te corresponden.',
+        defensor: 'Energía de lucidez y comunicación clara para ordenar tus pensamientos.',
+        bano: 'Baño refrescante de claridad mental con hierbas ligeras para despejar el entorno.'
+      },
+      {
+        id: 'cancer',
+        nombre: 'Cáncer',
+        fechas: '21 jun – 22 jul',
+        imagen: `${carpetaSignos}cancer.jpg`,
+        consejo: 'Protege tu paz interior y pon límites suaves donde sientas que das más de lo que recibes.',
+        defensor: 'Energía protectora de agua y hogar que resguarda tu sensibilidad.',
+        bano: 'Baño de limpieza suave y descanso emocional para soltar cargas del día.'
+      },
+      {
+        id: 'leo',
+        nombre: 'Leo',
+        fechas: '23 jul – 22 ago',
+        imagen: `${carpetaSignos}leo.jpg`,
+        consejo: 'Brilla con autenticidad sin necesitar demostrar nada; tu presencia habla por sí sola.',
+        defensor: 'Energía solar y de liderazgo noble que acompaña tus decisiones.',
+        bano: 'Baño revitalizante con hierbas cálidas para atraer confianza y buena disposición.'
+      },
+      {
+        id: 'virgo',
+        nombre: 'Virgo',
+        fechas: '23 ago – 22 sep',
+        imagen: `${carpetaSignos}virgo.jpg`,
+        consejo: 'Suelta la autoexigencia excesiva: hacer lo suficiente con cariño vale más que buscar perfección.',
+        defensor: 'Energía de orden, discernimiento y cuidado práctico en tu camino.',
+        bano: 'Baño de purificación y equilibrio con hierbas limpiadoras para bajar el estrés.'
+      },
+      {
+        id: 'libra',
+        nombre: 'Libra',
+        fechas: '23 sep – 22 oct',
+        imagen: `${carpetaSignos}libra.jpg`,
+        consejo: 'Busca el equilibrio dentro de ti antes de intentar complacer a todos alrededor.',
+        defensor: 'Energía de armonía y justicia que ayuda a tomar decisiones con serenidad.',
+        bano: 'Baño de armonía y paz interior con hierbas suaves para restaurar el equilibrio.'
+      },
+      {
+        id: 'escorpio',
+        nombre: 'Escorpio',
+        fechas: '23 oct – 21 nov',
+        imagen: `${carpetaSignos}escorpio.jpg`,
+        consejo: 'Observa en silencio antes de actuar y deja ir aquello que ya cumplió su ciclo.',
+        defensor: 'Energía profunda de transformación y resguardo frente a lo oculto.',
+        bano: 'Baño de descarga y renovación con hierbas protectoras para limpiar lo denso.'
+      },
+      {
+        id: 'sagitario',
+        nombre: 'Sagitario',
+        fechas: '22 nov – 21 dic',
+        imagen: `${carpetaSignos}sagitario.jpg`,
+        consejo: 'Mantén la mirada en el horizonte, pero cumple primero con lo que tienes pendiente hoy.',
+        defensor: 'Energía expansiva y de guía que abre oportunidades y buen ánimo.',
+        bano: 'Baño de apertura de caminos con hierbas aromáticas para activar tu energía.'
+      },
+      {
+        id: 'capricornio',
+        nombre: 'Capricornio',
+        fechas: '22 dic – 19 ene',
+        imagen: `${carpetaSignos}capricornio.jpg`,
+        consejo: 'Permítete pausas reales; tu disciplina ya está rindiendo frutos paso a paso.',
+        defensor: 'Energía firme y de respaldo que sostiene tus proyectos a largo plazo.',
+        bano: 'Baño de fortaleza y descanso con hierbas reconfortantes para recuperar fuerzas.'
+      },
+      {
+        id: 'acuario',
+        nombre: 'Acuario',
+        fechas: '20 ene – 18 feb',
+        imagen: `${carpetaSignos}acuario.jpg`,
+        consejo: 'Comparte tus ideas distintas sin aislarte; alguien valora exactamente tu visión.',
+        defensor: 'Energía visionaria y de renovación que trae aire fresco a tu rutina.',
+        bano: 'Baño de renovación y ligereza con hierbas frescas para aclarar tu rumbo.'
+      },
+      {
+        id: 'piscis',
+        nombre: 'Piscis',
+        fechas: '19 feb – 20 mar',
+        imagen: `${carpetaSignos}piscis.jpg`,
+        consejo: 'Confía en tu intuición, pero mantén los pies en la tierra al tomar acuerdos concretos.',
+        defensor: 'Energía compasiva y espiritual que acompaña tus sueños y sensibilidad.',
+        bano: 'Baño de calma y protección espiritual con hierbas suaves para armonizar.'
+      }
     ];
 
-    const spreadEl = document.getElementById("spread");
-    const gallerySection = document.getElementById("gallery-section");
-    const galleryEl = document.getElementById("gallery");
+    const gridSignos = document.getElementById('gridSignos');
 
-    function sacarCartas(cantidad) {
-      const copia = [...MAZO];
-      for (let i = copia.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copia[i], copia[j]] = [copia[j], copia[i]];
-      }
-      return copia.slice(0, cantidad);
-    }
+    signos.forEach((signo, idx) => {
+      const card = document.createElement('div');
+      card.className = 'signo-card';
+      card.innerHTML = `
+        <img src="${signo.imagen}" alt="${signo.nombre}" onerror="this.style.display='none'" />
+        <div class="signo-nombre">${signo.nombre}</div>
+        <div class="signo-fechas">${signo.fechas}</div>
+      `;
+      card.addEventListener('click', () => seleccionarSigno(signo, card));
+      gridSignos.appendChild(card);
 
-    function renderTirada(posiciones) {
-      const cartas = sacarCartas(posiciones.length);
-      spreadEl.innerHTML = cartas
-        .map(
-          (carta, idx) => `
-          <article class="tarot-card">
-            <div class="position">${posiciones[idx]}</div>
-            <img src="${carta.archivo}" alt="${carta.nombre}" />
-            <div class="card-name">${carta.nombre}</div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    function renderGaleria() {
-      galleryEl.innerHTML = MAZO
-        .map(
-          (carta) => `
-          <div class="thumb">
-            <img src="${carta.archivo}" alt="${carta.nombre}" loading="lazy" />
-            <div>${carta.archivo}</div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    document.getElementById("btn-one").addEventListener("click", () => {
-      renderTirada(["Hoy"]);
-    });
-
-    document.getElementById("btn-three").addEventListener("click", () => {
-      renderTirada(["Pasado", "Presente", "Futuro"]);
-    });
-
-    document.getElementById("btn-gallery").addEventListener("click", () => {
-      const abrir = gallerySection.hidden;
-      gallerySection.hidden = !abrir;
-      if (abrir && !galleryEl.children.length) {
-        renderGaleria();
+      if (idx === 0) {
+        seleccionarSigno(signo, card);
       }
     });
 
-    // Muestra una carta al cargar la página
-    renderTirada(["Carta del día"]);
+    function seleccionarSigno(signo, cardEl) {
+      document.querySelectorAll('.signo-card').forEach(c => c.classList.remove('seleccionado'));
+      if (cardEl) cardEl.classList.add('seleccionado');
+
+      document.getElementById('tituloSigno').textContent = `${signo.nombre} (${signo.fechas})`;
+      document.getElementById('subtituloSigno').textContent = 'Guía diaria de El Tarot de Alabbioke';
+      document.getElementById('textoConsejo').textContent = signo.consejo;
+      document.getElementById('textoDefensor').textContent = signo.defensor;
+      document.getElementById('textoBano').textContent = signo.bano;
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('activa'));
+        document.querySelectorAll('.seccion').forEach(s => s.classList.remove('activa'));
+        btn.classList.add('activa');
+        document.getElementById(btn.dataset.tab).classList.add('activa');
+      });
+    });
   </script>
 </body>
-
-] 
 </html>
