@@ -2,10 +2,308 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Horóscopo Diario</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horóscopo Diario — Tarot</title>
+  <style>
+    :root {
+      --bg: #0f0d1a;
+      --card-bg: #1b172b;
+      --text: #f5f2ff;
+      --muted: #b7aed4;
+      --accent: #d4af37;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      color: var(--accent);
+    }
+
+    p.sub {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    button {
+      background: var(--accent);
+      color: #15121e;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .spread {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 18px;
+      max-width: 760px;
+      margin: 0 auto 36px;
+    }
+
+    .tarot-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .position {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .tarot-card img {
+      width: 100%;
+      max-width: 210px;
+      aspect-ratio: 2 / 3.4;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto 10px;
+      background: #120f1d;
+    }
+
+    .card-name {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .gallery-section {
+      max-width: 960px;
+      margin: 24px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .gallery-section h2 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      color: var(--muted);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 12px;
+    }
+
+    .thumb {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 0.75rem;
+    }
+
+    .thumb img {
+      width: 100%;
+      aspect-ratio: 2 / 3.4;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      margin-bottom: 6px;
+    }
+  </style>
 </head>
 <body>
   <h1>Horóscopo Diario</h1>
-  <p>Sitio en construcción.</p>
+  <p class="sub">Tirada rápida con las cartas de tu mazo</p>
+
+  <div class="controls">
+    <button type="button" id="btn-one">Carta del día</button>
+    <button type="button" id="btn-three">Tirada de 3 cartas</button>
+    <button type="button" class="secondary" id="btn-gallery">Mostrar / ocultar mazo</button>
+  </div>
+
+  <div class="spread" id="spread"></div>
+
+  <section class="gallery-section" id="gallery-section" hidden>
+    <h2>Revisión del mazo</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <script>
+    // Ajusta aquí cualquier nombre si en tu repositorio quedó escrito diferente
+    const MAZO = [
+      { nombre: "El Loco", archivo: "el_loco.png" },
+      { nombre: "El Mago", archivo: "el_mago.png" },
+      { nombre: "La Sacerdotisa", archivo: "la_sacerdotisa.png" },
+      { nombre: "La Emperatriz", archivo: "la_emperatriz.png" },
+      { nombre: "El Emperador", archivo: "el_emperador.png" },
+      { nombre: "El Hierofante", archivo: "el_hierofante.png" },
+      { nombre: "Los Enamorados", archivo: "los_enamorados.png" },
+      { nombre: "El Carro", archivo: "el_carro.png" },
+      { nombre: "La Fuerza", archivo: "la_fuerza.png" },
+      { nombre: "El Ermitaño", archivo: "el_ermitano.png" },
+      { nombre: "La Rueda de la Fortuna", archivo: "la_rueda_de_la_fortuna.png" },
+      { nombre: "La Justicia", archivo: "la_justicia.png" },
+      { nombre: "El Colgado", archivo: "el_colgado.png" },
+      { nombre: "La Muerte", archivo: "la_muerte.png" },
+      { nombre: "La Templanza", archivo: "la_templanza.png" },
+      { nombre: "El Diablo", archivo: "el_diablo.png" },
+      { nombre: "La Torre", archivo: "la_torre.png" },
+      { nombre: "La Estrella", archivo: "la_estrella.png" },
+      { nombre: "La Luna", archivo: "la_luna.png" },
+      { nombre: "El Sol", archivo: "el_sol.png" },
+      { nombre: "El Juicio", archivo: "el_juicio.png" },
+      { nombre: "El Mundo", archivo: "el_mundo.png" },
+
+      // Copas
+      { nombre: "As de Copas", archivo: "as_de_copas.png" },
+      { nombre: "2 de Copas", archivo: "2_de_copas.png" },
+      { nombre: "3 de Copas", archivo: "3_de_copas.png" },
+      { nombre: "4 de Copas", archivo: "4_de_copas.png" },
+      { nombre: "5 de Copas", archivo: "5_de_copas.png" },
+      { nombre: "6 de Copas", archivo: "6_de_copas.png" },
+      { nombre: "7 de Copas", archivo: "7_de_copas.png" },
+      { nombre: "8 de Copas", archivo: "8_de_copas.png" },
+      { nombre: "9 de Copas", archivo: "9_de_copas.png" },
+      { nombre: "10 de Copas", archivo: "10_de_copas.png" },
+      { nombre: "Paje de Copas", archivo: "paje_de_copas.png" },
+      { nombre: "Caballero de Copas", archivo: "caballero_de_copas.png" },
+      { nombre: "Reina de Copas", archivo: "reina_de_copas.png" },
+      { nombre: "Rey de Copas", archivo: "rey_de_copas.png" },
+
+      // Espadas
+      { nombre: "As de Espadas", archivo: "as_de_espadas.png" },
+      { nombre: "2 de Espadas", archivo: "2_de_espadas.png" },
+      { nombre: "3 de Espadas", archivo: "3_de_espadas.png" },
+      { nombre: "4 de Espadas", archivo: "4_de_espadas.png" },
+      { nombre: "5 de Espadas", archivo: "5_de_espadas.png" },
+      { nombre: "6 de Espadas", archivo: "6_de_espadas.png" },
+      { nombre: "7 de Espadas", archivo: "7_de_espadas.png" },
+      { nombre: "8 de Espadas", archivo: "8_de_espadas.png" },
+      { nombre: "9 de Espadas", archivo: "9_de_espadas.png" },
+      { nombre: "10 de Espadas", archivo: "10_de_espadas.png" },
+      { nombre: "Paje de Espadas", archivo: "paje_de_espadas.png" },
+      { nombre: "Caballero de Espadas", archivo: "caballero_de_espadas.png" },
+      { nombre: "Reina de Espadas", archivo: "reina_de_espadas.png" },
+      { nombre: "Rey de Espadas", archivo: "rey_de_espadas.png" },
+
+      // Bastos
+      { nombre: "As de Bastos", archivo: "as_de_bastos.png" },
+      { nombre: "2 de Bastos", archivo: "2_de_bastos.png" },
+      { nombre: "3 de Bastos", archivo: "3_de_bastos.png" },
+      { nombre: "4 de Bastos", archivo: "4_de_bastos.png" },
+      { nombre: "5 de Bastos", archivo: "5_de_bastos.png" },
+      { nombre: "6 de Bastos", archivo: "6_de_bastos.png" },
+      { nombre: "7 de Bastos", archivo: "7_de_bastos.png" },
+      { nombre: "8 de Bastos", archivo: "8_de_bastos.png" },
+      { nombre: "9 de Bastos", archivo: "9_de_bastos.png" },
+      { nombre: "10 de Bastos", archivo: "10_de_bastos.png" },
+      { nombre: "Paje de Bastos", archivo: "paje_de_bastos.png" },
+      { nombre: "Caballero de Bastos", archivo: "caballero_de_bastos.png" },
+      { nombre: "Reina de Bastos", archivo: "reina_de_bastos.png" },
+      { nombre: "Rey de Bastos", archivo: "rey_de_bastos.png" },
+
+      // Oros
+      { nombre: "As de Oros", archivo: "as_de_oros.png" },
+      { nombre: "2 de Oros", archivo: "2_de_oros.png" },
+      { nombre: "3 de Oros", archivo: "3_de_oros.png" },
+      { nombre: "4 de Oros", archivo: "4_de_oros.png" },
+      { nombre: "5 de Oros", archivo: "5_de_oros.png" },
+      { nombre: "6 de Oros", archivo: "6_de_oros.png" },
+      { nombre: "7 de Oros", archivo: "7_de_oros.png" },
+      { nombre: "8 de Oros", archivo: "8_de_oros.png" },
+      { nombre: "9 de Oros", archivo: "9_de_oros.png" },
+      { nombre: "10 de Oros", archivo: "10_de_oros.png" },
+      { nombre: "Paje de Oros", archivo: "paje_de_oros.png" },
+      { nombre: "Caballero de Oros", archivo: "caballero_de_oros.png" },
+      { nombre: "Reina de Oros", archivo: "reina_de_oros.png" },
+      { nombre: "Rey de Oros", archivo: "rey_de_oros.png" }
+    ];
+
+    const spreadEl = document.getElementById("spread");
+    const gallerySection = document.getElementById("gallery-section");
+    const galleryEl = document.getElementById("gallery");
+
+    function sacarCartas(cantidad) {
+      const copia = [...MAZO];
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia.slice(0, cantidad);
+    }
+
+    function renderTirada(posiciones) {
+      const cartas = sacarCartas(posiciones.length);
+      spreadEl.innerHTML = cartas
+        .map(
+          (carta, idx) => `
+          <article class="tarot-card">
+            <div class="position">${posiciones[idx]}</div>
+            <img src="${carta.archivo}" alt="${carta.nombre}" />
+            <div class="card-name">${carta.nombre}</div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function renderGaleria() {
+      galleryEl.innerHTML = MAZO
+        .map(
+          (carta) => `
+          <div class="thumb">
+            <img src="${carta.archivo}" alt="${carta.nombre}" loading="lazy" />
+            <div>${carta.archivo}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    document.getElementById("btn-one").addEventListener("click", () => {
+      renderTirada(["Hoy"]);
+    });
+
+    document.getElementById("btn-three").addEventListener("click", () => {
+      renderTirada(["Pasado", "Presente", "Futuro"]);
+    });
+
+    document.getElementById("btn-gallery").addEventListener("click", () => {
+      const abrir = gallerySection.hidden;
+      gallerySection.hidden = !abrir;
+      if (abrir && !galleryEl.children.length) {
+        renderGaleria();
+      }
+    });
+
+    // Muestra una carta al cargar la página
+    renderTirada(["Carta del día"]);
+  </script>
 </body>
+
+] 
 </html>
