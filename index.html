@@ -123,11 +123,11 @@
     }
 
     .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
       margin-bottom: 26px;
-      align-items: stretch;
     }
 
     .tab-btn, .btn-tienda {
@@ -136,7 +136,7 @@
       justify-content: center;
       text-align: center;
       min-height: 48px;
-      width: 100%;
+      flex: 0 1 215px;
       background: var(--glass-btn);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -168,13 +168,16 @@
     .seccion.activa { display: block; }
 
     .grid-signos {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 12px;
       margin-bottom: 24px;
     }
 
     .signo-card {
+      flex: 0 1 155px;
+      width: 155px;
       background: var(--panel-bg);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -261,17 +264,34 @@
       font-size: 1.55rem;
     }
 
+    .item-tienda-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-soft);
+      background: rgba(10, 14, 28, 0.42);
+    }
+
+    .item-tienda-titulo {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.02rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
     .acciones-panel {
       margin-top: 18px;
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       align-items: center;
+      justify-content: center;
     }
 
     .acciones-panel .btn-tienda {
+      flex: 0 1 auto;
       width: auto;
-      padding: 10px 20px;
+      padding: 10px 22px;
     }
 
     .precio-tag {
@@ -306,30 +326,39 @@
 
       <div class="panel" id="detalleSigno">
         <h2 id="tituloSigno">Pulsa tu signo zodiacal</h2>
-        <p id="subtituloSigno" style="color: var(--muted);">Elige un signo arriba para recibir el mensaje de los pilares, el consejo del día y el baño aconsejado.</p>
+        <p id="subtituloSigno" style="color: var(--muted);">Toca cualquiera de los 12 signos para revelar el mensaje del pilar, el consejo del día, el baño aconsejado y el ítem de la tienda.</p>
 
-        <div class="bloque-detalle">
-          <h3>Santo / Pilar que da el mensaje</h3>
-          <p id="textoSanto">—</p>
-        </div>
+        <div id="contenidoSigno" style="display: none;">
+          <div class="bloque-detalle">
+            <h3>Santo / Pilar que da el mensaje</h3>
+            <p id="textoSanto"></p>
+          </div>
 
-        <div class="bloque-detalle">
-          <h3>Consejo del día</h3>
-          <p id="textoConsejo">Selecciona cualquiera de los 12 signos para leer su mensaje.</p>
-        </div>
+          <div class="bloque-detalle">
+            <h3>Consejo del día</h3>
+            <p id="textoConsejo"></p>
+          </div>
 
-        <div class="bloque-detalle">
-          <h3>Energía que defiende hoy</h3>
-          <p id="textoDefensor">—</p>
-        </div>
+          <div class="bloque-detalle">
+            <h3>Energía que defiende hoy</h3>
+            <p id="textoDefensor"></p>
+          </div>
 
-        <div class="bloque-detalle">
-          <h3>Baño aconsejado</h3>
-          <p id="textoBano">—</p>
-        </div>
+          <div class="bloque-detalle">
+            <h3>Baño aconsejado</h3>
+            <p id="textoBano"></p>
+          </div>
 
-        <div class="acciones-panel">
-          <a class="btn-tienda" href="https://shop.misticosuniversos.com" target="_blank" rel="noopener">Ver baños y lecturas en la tienda</a>
+          <div class="bloque-detalle">
+            <h3>Ítem de la tienda recomendado</h3>
+            <div class="item-tienda-box">
+              <div class="item-tienda-titulo" id="tituloItemTienda"></div>
+              <p id="descItemTienda"></p>
+              <div class="acciones-panel">
+                <a id="enlaceItemTienda" class="btn-tienda" href="https://shop.misticosuniversos.com" target="_blank" rel="noopener">Ver en la tienda</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -337,22 +366,22 @@
     <section id="mensual" class="seccion">
       <div class="panel">
         <h2>Horóscopo Mensual</h2>
-        <p style="color: var(--muted); margin-bottom: 14px;">Visión general del mes y enfoque por elemento para caminar con claridad.</p>
+        <p style="color: var(--muted); margin-bottom: 14px;">Visión general del mes y enfoque por elemento para caminar con claridad y serenidad.</p>
         <div class="bloque-detalle">
           <h3>Fuego (Aries, Leo, Sagitario)</h3>
-          <p>Impulso y movimiento: enfoca tu energía en metas claras y evita actuar desde el apuro.</p>
+          <p>Este mes trae impulso, iniciativa y deseos de avanzar con mayor fuerza. Enfoca tu energía en metas claras, cuida las palabras cuando haya prisa y permite que el entusiasmo se sostenga con constancia.</p>
         </div>
         <div class="bloque-detalle">
           <h3>Tierra (Tauro, Virgo, Capricornio)</h3>
-          <p>Constancia y siembra: ordena lo cotidiano, cuida tu descanso y fortalece lo que estás construyendo.</p>
+          <p>Tiempo de siembra firme, orden práctico y cuidado de lo material y lo cotidiano. Avanza paso a paso, honra tus tiempos de descanso y fortalece aquello que estás construyendo con paciencia.</p>
         </div>
         <div class="bloque-detalle">
           <h3>Aire (Géminis, Libra, Acuario)</h3>
-          <p>Claridad y palabra: comunica con calma, toma acuerdos justos y abre espacio a nuevas ideas.</p>
+          <p>Mes de ideas, conversaciones y búsqueda de equilibrio en los acuerdos. Escucha con atención, expresa lo que sientes con claridad y abre espacio a nuevas perspectivas sin dispersarte.</p>
         </div>
         <div class="bloque-detalle">
           <h3>Agua (Cáncer, Escorpio, Piscis)</h3>
-          <p>Intuición y limpieza emocional: suelta lo que pesa, escucha tu sentir y protege tu paz.</p>
+          <p>Etapa de intuición profunda, sensibilidad y limpieza emocional. Suelta cargas que ya no te corresponden, protege tu tranquilidad interior y deja que tu sentir te guíe con suavidad.</p>
         </div>
       </div>
     </section>
@@ -361,7 +390,7 @@
       <div class="panel">
         <h2>Tirada Personalizada de 3 Cartas</h2>
         <p style="margin-bottom: 12px;">
-          Una lectura enfocada en <strong>pasado / raíz</strong>, <strong>presente / situación actual</strong> y <strong>camino / consejo</strong>, con el mensaje de los pilares y recomendación de baño según lo que salga en la consulta.
+          Una lectura enfocada en <strong>pasado / raíz</strong>, <strong>presente / situación actual</strong> y <strong>camino / consejo</strong>, acompañada del mensaje de los pilares y recomendación de baño según lo que salga en tu consulta.
         </p>
         <div class="precio-tag">Consulta disponible en tienda</div>
         <div class="acciones-panel">
@@ -373,6 +402,7 @@
 
   <script>
     const carpetaSignos = 'signos/';
+    const tiendaBase = 'https://shop.misticosuniversos.com';
 
     const signos = [
       {
@@ -381,9 +411,12 @@
         fechas: '21 mar – 19 abr',
         imagen: `${carpetaSignos}aries.jpg`,
         santo: 'Elegguá / San Antonio de Abad — Pilar que abre y guarda los caminos.',
-        consejo: 'Avanza con valentía, pero cuida que el impulso no te haga olvidar los detalles importantes.',
-        defensor: 'Energía de apertura y determinación que aparta obstáculos en tu ruta.',
-        bano: 'Baño de armonización y fuerza con hierbas aromáticas secas para renovar el impulso.'
+        consejo: 'Avanza con valentía y decisión hacia lo que deseas lograr, pero cuida que el impulso o la prisa no te hagan pasar por alto detalles importantes ni respuestas que merecen calma.',
+        defensor: 'Energía de apertura, coraje y guía en los cruces que ayuda a despejar trabas y mantenerte firme cuando surge algún contratiempo en tu camino.',
+        bano: 'Baño de armonización y fuerza con hierbas aromáticas secas para renovar tu impulso, aclarar el ánimo y prepararte para recibir buenas noticias con serenidad.',
+        itemNombre: 'Abrecaminos y Baño de Fuerza',
+        itemDesc: 'Una opción ideal para acompañar este empuje, armonizar el ambiente y sostener la apertura de caminos cuando buscas dar un paso firme.',
+        itemUrl: tiendaBase
       },
       {
         id: 'tauro',
@@ -391,9 +424,12 @@
         fechas: '20 abr – 20 may',
         imagen: `${carpetaSignos}tauro.jpg`,
         santo: 'Obbatalá / Virgen de las Mercedes — Pilar de paz, pureza y firmeza.',
-        consejo: 'Sostén tu ritmo con calma; lo que madura sin prisa se vuelve más firme y duradero.',
-        defensor: 'Energía de estabilidad y serenidad que protege tu hogar y tu bienestar.',
-        bano: 'Baño de serenidad y apertura con hierbas dulces para calmar tensiones.'
+        consejo: 'Sostén tu ritmo con calma y confianza; lo que se construye sin apresuramientos y con constancia se vuelve más firme, seguro y duradero en el tiempo.',
+        defensor: 'Energía de estabilidad, serenidad y resguardo que protege tu hogar, tu paz mental y la firmeza de lo que has ido levantando.',
+        bano: 'Baño de serenidad y apertura con hierbas dulces para calmar tensiones acumuladas, suavizar el entorno y devolver la tranquilidad al espíritu.',
+        itemNombre: 'Baño Dulce de Paz y Estabilidad',
+        itemDesc: 'Pensado para suavizar las cargas del día, traer armonía a tu espacio y acompañar una etapa de mayor calma y seguridad.',
+        itemUrl: tiendaBase
       },
       {
         id: 'geminis',
@@ -401,9 +437,12 @@
         fechas: '21 may – 20 jun',
         imagen: `${carpetaSignos}geminis.jpg`,
         santo: 'Los Ibeyis / San Cosme y San Damián — Pilares de equilibrio y doble camino.',
-        consejo: 'Elige bien tus palabras y no cargues con rumores o dudas que no te corresponden.',
-        defensor: 'Energía de lucidez y comunicación clara para ordenar tus pensamientos.',
-        bano: 'Baño refrescante de claridad mental con hierbas ligeras para despejar el entorno.'
+        consejo: 'Elige con cuidado tus palabras y no cargues con rumores, dudas ajenas ni preocupaciones que no te corresponden; la claridad llega cuando simplificas.',
+        defensor: 'Energía de lucidez, equilibrio y comunicación limpia que ayuda a ordenar los pensamientos y a elegir con acierto entre distintas opciones.',
+        bano: 'Baño refrescante de claridad mental con hierbas ligeras para despejar el entorno, aliviar el cansancio mental y recuperar el enfoque.',
+        itemNombre: 'Esencia y Baño de Claridad',
+        itemDesc: 'Acompaña los momentos de decisión, favorece la ligereza mental y ayuda a mantener el equilibrio frente a los cambios.',
+        itemUrl: tiendaBase
       },
       {
         id: 'cancer',
@@ -411,9 +450,12 @@
         fechas: '21 jun – 22 jul',
         imagen: `${carpetaSignos}cancer.jpg`,
         santo: 'Yemayá / Virgen de Regla — Pilar maternal de las aguas y el amparo.',
-        consejo: 'Protege tu paz interior y pon límites suaves donde sientas que das más de lo que recibes.',
-        defensor: 'Energía protectora de agua y hogar que resguarda tu sensibilidad.',
-        bano: 'Baño de limpieza suave y descanso emocional para soltar cargas del día.'
+        consejo: 'Protege tu paz interior y pon límites suaves y firmes allí donde sientas que entregas más de lo que recibes; cuidar de ti también es una forma de amar.',
+        defensor: 'Energía protectora de agua, abrigo y ternura que resguarda tu sensibilidad, tu familia y la armonía de tu espacio íntimo.',
+        bano: 'Baño de limpieza suave y descanso emocional para soltar cargas del día, apaciguar las mareas del ánimo y dormir con mayor paz.',
+        itemNombre: 'Baño de Aguas y Amparo',
+        itemDesc: 'Favorece el descanso emocional, el abrigo espiritual y la serenidad dentro del hogar en días de mayor sensibilidad.',
+        itemUrl: tiendaBase
       },
       {
         id: 'leo',
@@ -421,9 +463,12 @@
         fechas: '23 jul – 22 ago',
         imagen: `${carpetaSignos}leo.jpg`,
         santo: 'Shangó / Santa Bárbara — Pilar de justicia, valor y corona real.',
-        consejo: 'Brilla con autenticidad sin necesitar demostrar nada; tu presencia habla por sí sola.',
-        defensor: 'Energía de liderazgo noble y firmeza que acompaña tus decisiones.',
-        bano: 'Baño revitalizante con hierbas cálidas para atraer confianza y buena disposición.'
+        consejo: 'Brilla con autenticidad y nobleza sin necesitar demostrar nada a nadie; cuando actúas con rectitud y corazón abierto, tu propia presencia habla por sí sola.',
+        defensor: 'Energía de liderazgo noble, valentía y firmeza que acompaña tus decisiones y te da respaldo en momentos donde hace falta carácter.',
+        bano: 'Baño revitalizante con hierbas cálidas para atraer confianza, elevar el ánimo y renovar tu presencia con calidez y seguridad.',
+        itemNombre: 'Baño Real de Valor y Luz',
+        itemDesc: 'Diseñado para reavivar la confianza personal, acompañar proyectos importantes y renovar la vitalidad con fuerza serena.',
+        itemUrl: tiendaBase
       },
       {
         id: 'virgo',
@@ -431,9 +476,12 @@
         fechas: '23 ago – 22 sep',
         imagen: `${carpetaSignos}virgo.jpg`,
         santo: 'Orula / San Francisco de Asís — Pilar de sabiduría, consejo y orden.',
-        consejo: 'Suelta la autoexigencia excesiva: hacer lo suficiente con cariño vale más que buscar perfección.',
-        defensor: 'Energía de orden, discernimiento y cuidado práctico en tu camino.',
-        bano: 'Baño de purificación y equilibrio con hierbas limpiadoras para bajar el estrés.'
+        consejo: 'Suelta la autoexigencia excesiva y el afán de controlarlo todo: hacer lo necesario con cariño y medida vale mucho más que agotarte buscando perfección.',
+        defensor: 'Energía de orden, sabiduría práctica y discernimiento que te ayuda a ver con claridad qué conviene atender primero y qué dejar fluir.',
+        bano: 'Baño de purificación y equilibrio con hierbas limpiadoras para bajar el estrés, descansar la mente y recuperar el centro.',
+        itemNombre: 'Baño de Consejo y Equilibrio',
+        itemDesc: 'Ayuda a soltar tensiones, ordenar prioridades con calma y acompañar una rutina más armónica y liviana.',
+        itemUrl: tiendaBase
       },
       {
         id: 'libra',
@@ -441,9 +489,12 @@
         fechas: '23 sep – 22 oct',
         imagen: `${carpetaSignos}libra.jpg`,
         santo: 'Oshún / Virgen de la Caridad del Cobre — Pilar de dulzura, armonía y unión.',
-        consejo: 'Busca el equilibrio dentro de ti antes de intentar complacer a todos alrededor.',
-        defensor: 'Energía de armonía y gracia que ayuda a tomar acuerdos con serenidad.',
-        bano: 'Baño de armonía y paz interior con hierbas suaves para restaurar el equilibrio.'
+        consejo: 'Busca primero el equilibrio y la paz dentro de ti antes de intentar complacer a todos alrededor; cuando estás en armonía, los acuerdos llegan con naturalidad.',
+        defensor: 'Energía de armonía, dulzura y gracia que suaviza asperezas y te acompaña para tomar acuerdos justos y serenos.',
+        bano: 'Baño de armonía y paz interior con hierbas suaves para restaurar el equilibrio afectivo, endulzar el ambiente y calmar el corazón.',
+        itemNombre: 'Baño de Armonía y Dulzura',
+        itemDesc: 'Acompaña la armonía en los vínculos, la paz interior y la buena disposición en tus relaciones cotidianas.',
+        itemUrl: tiendaBase
       },
       {
         id: 'escorpio',
@@ -451,9 +502,12 @@
         fechas: '23 oct – 21 nov',
         imagen: `${carpetaSignos}escorpio.jpg`,
         santo: 'Oyá / Virgen de la Candelaria — Pilar de transformación y viento limpio.',
-        consejo: 'Observa en silencio antes de actuar y deja ir aquello que ya cumplió su ciclo.',
-        defensor: 'Energía profunda de transformación y resguardo frente a lo oculto.',
-        bano: 'Baño de descarga y renovación con hierbas protectoras para limpiar lo denso.'
+        consejo: 'Observa en silencio antes de actuar y deja ir con confianza aquello que ya cumplió su ciclo; lo nuevo necesita espacio limpio para florecer.',
+        defensor: 'Energía profunda de transformación y resguardo que limpia lo pesado y te protege frente a lo oculto o confuso.',
+        bano: 'Baño de descarga y renovación con hierbas protectoras para limpiar lo denso, renovar el aire alrededor y empezar con mayor ligereza.',
+        itemNombre: 'Baño de Descarga y Renovación',
+        itemDesc: 'Apoya la limpieza energética para cerrar etapas, soltar lo que pesa y abrir un ciclo más limpio y despejado.',
+        itemUrl: tiendaBase
       },
       {
         id: 'sagitario',
@@ -461,9 +515,12 @@
         fechas: '22 nov – 21 dic',
         imagen: `${carpetaSignos}sagitario.jpg`,
         santo: 'Aggayú / San Cristóbal — Pilar de fuerza grande y travesía firme.',
-        consejo: 'Mantén la mirada en el horizonte, pero cumple primero con lo que tienes pendiente hoy.',
-        defensor: 'Energía expansiva y de guía que abre oportunidades y buen ánimo.',
-        bano: 'Baño de apertura de caminos con hierbas aromáticas para activar tu energía.'
+        consejo: 'Mantén la mirada puesta en tus metas y horizontes, pero cumple primero con lo que tienes pendiente hoy para avanzar sobre terreno firme.',
+        defensor: 'Energía expansiva, firme y de guía que abre oportunidades, sostiene las travesías y reaviva el buen ánimo.',
+        bano: 'Baño de apertura de caminos con hierbas aromáticas para activar tu energía, despejar el rumbo y recibir el día con entusiasmo.',
+        itemNombre: 'Baño de Travesía y Expansión',
+        itemDesc: 'Ideal para acompañar viajes, nuevos comienzos y proyectos que requieren fuerza grande y visión clara.',
+        itemUrl: tiendaBase
       },
       {
         id: 'capricornio',
@@ -471,9 +528,12 @@
         fechas: '22 dic – 19 ene',
         imagen: `${carpetaSignos}capricornio.jpg`,
         santo: 'Babalu Ayé / San Lázaro — Pilar de sanación, resistencia y misericordia.',
-        consejo: 'Permítete pausas reales; tu disciplina ya está rindiendo frutos paso a paso.',
-        defensor: 'Energía firme y de respaldo que sostiene tus proyectos a largo plazo.',
-        bano: 'Baño de fortaleza y descanso con hierbas reconfortantes para recuperar fuerzas.'
+        consejo: 'Permítete pausas reales y escucha las señales de tu cuerpo; tu disciplina y paciencia ya están rindiendo frutos paso a paso.',
+        defensor: 'Energía firme, compasiva y de respaldo que sostiene tus proyectos a largo plazo y acompaña los procesos de sanación y resistencia.',
+        bano: 'Baño de fortaleza y descanso con hierbas reconfortantes para recuperar fuerzas, aliviar el cansancio y renovar la calma.',
+        itemNombre: 'Baño de Fortaleza y Alivio',
+        itemDesc: 'Pensado para recuperar fuerzas, cuidar el bienestar físico y sostener la constancia sin agotarte.',
+        itemUrl: tiendaBase
       },
       {
         id: 'acuario',
@@ -481,9 +541,12 @@
         fechas: '20 ene – 18 feb',
         imagen: `${carpetaSignos}acuario.jpg`,
         santo: 'Oggún / San Pedro — Pilar de trabajo, forja y decisión.',
-        consejo: 'Comparte tus ideas distintas sin aislarte; alguien valora exactamente tu visión.',
-        defensor: 'Energía de empuje y renovación que trae aire fresco a tu rutina.',
-        bano: 'Baño de renovación y ligereza con hierbas frescas para aclarar tu rumbo.'
+        consejo: 'Comparte tus ideas distintas sin aislarte y dales forma con hechos concretos; hay quienes valoran exactamente tu visión y tu manera de resolver.',
+        defensor: 'Energía de empuje, trabajo y renovación que forja caminos útiles y trae aire fresco a tu rutina diaria.',
+        bano: 'Baño de renovación y ligereza con hierbas frescas para aclarar tu rumbo, renovar la energía y darle impulso a lo que estás creando.',
+        itemNombre: 'Baño de Impulso y Trabajo',
+        itemDesc: 'Acompaña la acción firme, la concreción de metas y la energía fresca necesaria para sacar adelante tus planes.',
+        itemUrl: tiendaBase
       },
       {
         id: 'piscis',
@@ -491,15 +554,18 @@
         fechas: '19 feb – 20 mar',
         imagen: `${carpetaSignos}piscis.jpg`,
         santo: 'Inle / San Rafael Arcángel — Pilar de medicina espiritual, luz y guía.',
-        consejo: 'Confía en tu intuición, pero mantén los pies en la tierra al tomar acuerdos concretos.',
-        defensor: 'Energía compasiva y espiritual que acompaña tus sueños y sensibilidad.',
-        bano: 'Baño de calma y protección espiritual con hierbas suaves para armonizar.'
+        consejo: 'Confía en tu intuición y sensibilidad, pero mantén los pies en la tierra al tomar acuerdos concretos para que tus sueños se vuelvan reales.',
+        defensor: 'Energía compasiva, luminosa y espiritual que acompaña tus sueños, cuida tu sensibilidad y te brinda guía en momentos de duda.',
+        bano: 'Baño de calma y protección espiritual con hierbas suaves para armonizar, elevar la paz interior y proteger tu energía.',
+        itemNombre: 'Baño de Luz y Guía Espiritual',
+        itemDesc: 'Favorece la calma interior, la intuición serena y el resguardo espiritual en jornadas de mayor recogimiento.',
+        itemUrl: tiendaBase
       }
     ];
 
     const gridSignos = document.getElementById('gridSignos');
 
-    signos.forEach((signo, idx) => {
+    signos.forEach((signo) => {
       const card = document.createElement('div');
       card.className = 'signo-card';
       card.innerHTML = `
@@ -509,10 +575,6 @@
       `;
       card.addEventListener('click', () => seleccionarSigno(signo, card));
       gridSignos.appendChild(card);
-
-      if (idx === 0) {
-        seleccionarSigno(signo, card);
-      }
     });
 
     function seleccionarSigno(signo, cardEl) {
@@ -525,6 +587,10 @@
       document.getElementById('textoConsejo').textContent = signo.consejo;
       document.getElementById('textoDefensor').textContent = signo.defensor;
       document.getElementById('textoBano').textContent = signo.bano;
+      document.getElementById('tituloItemTienda').textContent = signo.itemNombre;
+      document.getElementById('descItemTienda').textContent = signo.itemDesc;
+      document.getElementById('enlaceItemTienda').href = signo.itemUrl || tiendaBase;
+      document.getElementById('contenidoSigno').style.display = 'block';
     }
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
