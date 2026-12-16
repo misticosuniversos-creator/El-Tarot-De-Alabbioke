@@ -6,7 +6,7 @@
   <title>El Tarot de Alabbioke — Horóscopo y Oráculo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Pinyon+Script&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-deep: #070913;
@@ -25,7 +25,7 @@
 
     body {
       min-height: 100vh;
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Pinyon Script', 'Cormorant Garamond', Georgia, serif;
       color: var(--text);
       background-color: var(--bg-deep);
       background-image:
@@ -114,11 +114,12 @@
     }
 
     .frase-guia {
-      color: var(--muted);
-      font-size: clamp(1.1rem, 2.1vw, 1.32rem);
-      font-style: italic;
-      letter-spacing: 0.02em;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      font-family: 'Pinyon Script', 'Cormorant Garamond', cursive;
+      color: var(--gold-light);
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
     .nav-tabs {
@@ -152,24 +153,15 @@
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .tab-btn.activa, .tab-btn:hover {
+    .tab-btn.activa, .tab-btn:hover, .btn-tienda:hover {
       border-color: var(--gold-light);
       background: var(--glass-btn-hover);
       color: var(--gold-light);
       box-shadow: 0 0 16px rgba(242, 190, 84, 0.25);
     }
 
-    .btn-tienda {
-      background: linear-gradient(135deg, rgba(255, 240, 184, 0.92), rgba(226, 168, 59, 0.92));
-      color: #140f05;
-      font-weight: 700;
-      border-color: var(--gold-light);
-      box-shadow: 0 0 18px rgba(242, 190, 84, 0.3);
-    }
-
     .btn-tienda:hover {
       transform: translateY(-1px);
-      box-shadow: 0 0 24px rgba(255, 240, 184, 0.45);
     }
 
     .seccion { display: none; }
@@ -218,8 +210,10 @@
     }
 
     .signo-fechas {
-      font-size: 0.92rem;
+      font-family: 'Pinyon Script', 'Cormorant Garamond', cursive;
+      font-size: 1.28rem;
       color: var(--muted);
+      line-height: 1.2;
     }
 
     .panel {
@@ -240,6 +234,12 @@
       text-shadow: 0 0 10px rgba(242, 190, 84, 0.25);
     }
 
+    .panel > p {
+      font-family: 'Pinyon Script', 'Cormorant Garamond', cursive;
+      font-size: 1.45rem;
+      line-height: 1.35;
+    }
+
     .bloque-detalle {
       margin-top: 14px;
       padding-top: 14px;
@@ -255,9 +255,10 @@
     }
 
     .bloque-detalle p {
+      font-family: 'Pinyon Script', 'Cormorant Garamond', cursive;
       color: var(--text);
-      line-height: 1.55;
-      font-size: 1.12rem;
+      line-height: 1.35;
+      font-size: 1.55rem;
     }
 
     .acciones-panel {
@@ -305,7 +306,7 @@
 
       <div class="panel" id="detalleSigno">
         <h2 id="tituloSigno">Pulsa tu signo zodiacal</h2>
-        <p id="subtituloSigno" style="color: var(--muted); font-size: 1.08rem;">Elige un signo arriba para recibir el mensaje de los pilares, el consejo del día y el baño aconsejado.</p>
+        <p id="subtituloSigno" style="color: var(--muted);">Elige un signo arriba para recibir el mensaje de los pilares, el consejo del día y el baño aconsejado.</p>
 
         <div class="bloque-detalle">
           <h3>Santo / Pilar que da el mensaje</h3>
@@ -336,7 +337,7 @@
     <section id="mensual" class="seccion">
       <div class="panel">
         <h2>Horóscopo Mensual</h2>
-        <p style="color: var(--muted); margin-bottom: 14px; font-size: 1.08rem;">Visión general del mes y enfoque por elemento para caminar con claridad.</p>
+        <p style="color: var(--muted); margin-bottom: 14px;">Visión general del mes y enfoque por elemento para caminar con claridad.</p>
         <div class="bloque-detalle">
           <h3>Fuego (Aries, Leo, Sagitario)</h3>
           <p>Impulso y movimiento: enfoca tu energía en metas claras y evita actuar desde el apuro.</p>
@@ -359,7 +360,7 @@
     <section id="tirada3" class="seccion">
       <div class="panel">
         <h2>Tirada Personalizada de 3 Cartas</h2>
-        <p style="line-height: 1.6; margin-bottom: 12px; font-size: 1.12rem;">
+        <p style="margin-bottom: 12px;">
           Una lectura enfocada en <strong>pasado / raíz</strong>, <strong>presente / situación actual</strong> y <strong>camino / consejo</strong>, con el mensaje de los pilares y recomendación de baño según lo que salga en la consulta.
         </p>
         <div class="precio-tag">Consulta disponible en tienda</div>
