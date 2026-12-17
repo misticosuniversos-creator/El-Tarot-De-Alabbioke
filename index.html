@@ -172,7 +172,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 30px;
     }
 
     .signo-card {
@@ -225,44 +225,38 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 22px 26px;
-      padding: 16px 8px 12px;
+      gap: 24px 36px;
+      padding: 18px 10px 14px;
+      background: transparent;
     }
 
     .img-salteada {
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--gold-soft);
-      background: var(--panel-bg);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(242, 190, 84, 0.16);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .img-salteada:hover {
-      border-color: var(--gold-light);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(242, 190, 84, 0.32);
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      overflow: visible;
+      transition: transform 0.2s ease, filter 0.2s ease;
     }
 
     .img-salteada img {
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: transparent;
+      mix-blend-mode: screen;
+      filter:
+        drop-shadow(0 0 12px rgba(242, 190, 84, 0.24))
+        drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
     }
 
-    .salto-1 { width: 175px; height: 175px; transform: translateY(-12px) rotate(-3deg); }
-    .salto-2 { width: 185px; height: 165px; transform: translateY(14px) rotate(2.5deg); }
-    .salto-3 { width: 170px; height: 175px; transform: translateY(-15px) rotate(3.5deg); }
-    .salto-4 { width: 145px; height: 195px; transform: translateY(10px) rotate(-2.5deg); }
-    .salto-5 { width: 145px; height: 200px; transform: translateY(-8px) rotate(3deg); }
-    .salto-6 { width: 150px; height: 195px; transform: translateY(15px) rotate(-3.5deg); }
+    .salto-1 { width: 185px; height: 185px; transform: translateY(-14px) rotate(-3.5deg); }
+    .salto-2 { width: 195px; height: 175px; transform: translateY(16px) rotate(3deg); }
+    .salto-3 { width: 180px; height: 180px; transform: translateY(-10px) rotate(4deg); }
 
-    .salto-1:hover { transform: translateY(-16px) rotate(-1deg) scale(1.03); }
-    .salto-2:hover { transform: translateY(10px) rotate(0deg) scale(1.03); }
-    .salto-3:hover { transform: translateY(-19px) rotate(1deg) scale(1.03); }
-    .salto-4:hover { transform: translateY(6px) rotate(0deg) scale(1.03); }
-    .salto-5:hover { transform: translateY(-12px) rotate(1deg) scale(1.03); }
-    .salto-6:hover { transform: translateY(11px) rotate(-1deg) scale(1.03); }
+    .salto-1:hover { transform: translateY(-18px) rotate(-1deg) scale(1.04); }
+    .salto-2:hover { transform: translateY(12px) rotate(0deg) scale(1.04); }
+    .salto-3:hover { transform: translateY(-14px) rotate(1deg) scale(1.04); }
 
     .panel {
       background: var(--panel-bg);
@@ -417,10 +411,7 @@
     const imagenesSalteadas = [
       { src: 'velas.png', alt: 'Velas rituales' },
       { src: 'cascarilla.png', alt: 'Cascarilla' },
-      { src: 'OIP.png', alt: 'Elemento ritual OIP' },
-      { src: `${carpetaSignos}cancer.jpg`, alt: 'Signo Cáncer' },
-      { src: `${carpetaSignos}libra.jpg`, alt: 'Signo Libra' },
-      { src: `${carpetaSignos}piscis.jpg`, alt: 'Signo Piscis' }
+      { src: 'OIP.png', alt: 'Collares rituales' }
     ];
 
     const gridSignos = document.getElementById('gridSignos');
@@ -444,7 +435,7 @@
 
     imagenesSalteadas.forEach((item, index) => {
       const box = document.createElement('div');
-      box.className = `img-salteada salto-${(index % 6) + 1}`;
+      box.className = `img-salteada salto-${(index % 3) + 1}`;
       box.innerHTML = `<img src="${item.src}" alt="${item.alt}" onerror="this.parentElement.style.display='none'" />`;
       galeriaSalteada.appendChild(box);
     });
