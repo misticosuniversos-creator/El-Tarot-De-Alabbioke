@@ -171,53 +171,72 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 30px;
     }
 
     .signo-card {
-      flex: 0 1 155px;
-      width: 155px;
+      position: relative;
+      flex: 0 1 165px;
+      width: 165px;
+      height: 230px;
+      overflow: hidden;
       background: var(--panel-bg);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--gold-soft);
-      border-radius: 14px;
-      padding: 12px 10px;
+      border-radius: 16px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .signo-card:hover, .signo-card.seleccionado {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       border-color: var(--gold-light);
-      box-shadow: 0 0 20px rgba(242, 190, 84, 0.28);
+      box-shadow: 0 0 22px rgba(242, 190, 84, 0.32);
     }
 
     .signo-card img {
-      width: 68px;
-      height: 90px;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      border-radius: 8px;
-      margin: 0 auto 8px;
       display: block;
-      border: 1px solid var(--gold-soft);
+      z-index: 0;
+    }
+
+    .signo-overlay {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      padding: 10px 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(
+        to bottom,
+        rgba(7, 9, 19, 0.72) 0%,
+        rgba(7, 9, 19, 0.12) 45%,
+        rgba(7, 9, 19, 0.76) 100%
+      );
     }
 
     .signo-nombre {
       font-family: 'Pinyon Script', cursive;
-      font-size: 1.55rem;
-      line-height: 1.15;
+      font-size: 1.85rem;
+      line-height: 1.05;
       color: var(--gold-light);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 10px rgba(242, 190, 84, 0.35);
     }
 
     .signo-fechas {
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 0.76rem;
-      color: var(--muted);
-      line-height: 1.35;
-      margin-top: 2px;
+      font-size: 0.72rem;
+      color: var(--text);
+      line-height: 1.25;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
     }
 
     .galeria-salteada {
@@ -342,13 +361,13 @@
     </header>
 
     <nav class="nav-tabs">
-      <button class="tab-btn activa" data-tab="diario">Signos y Consejo del Día</button>
+      <button class="tab-btn activa" data-tab="semanal">Horóscopo Semanal</button>
       <button class="tab-btn" data-tab="mensual">Horóscopo Mensual</button>
       <button class="tab-btn" data-tab="tirada3">Tirada de 3 Cartas</button>
       <a class="btn-tienda" href="https://shop.misticosuniversos.com" target="_blank" rel="noopener">Ir a la Tienda</a>
     </nav>
 
-    <section id="diario" class="seccion activa">
+    <section id="semanal" class="seccion activa">
       <div class="grid-signos" id="gridSignos"></div>
       <div class="galeria-salteada" id="galeriaSalteada"></div>
     </section>
@@ -421,8 +440,10 @@
       card.className = 'signo-card';
       card.innerHTML = `
         <img src="${signo.imagen}" alt="${signo.nombre}" onerror="this.style.display='none'" />
-        <div class="signo-nombre">${signo.nombre}</div>
-        <div class="signo-fechas">${signo.fechas}</div>
+        <div class="signo-overlay">
+          <div class="signo-nombre">${signo.nombre}</div>
+          <div class="signo-fechas">${signo.fechas}</div>
+        </div>
       `;
       card.addEventListener('click', () => {
         document.querySelectorAll('.signo-card').forEach(c => c.classList.remove('seleccionado'));
