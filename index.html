@@ -6,7 +6,7 @@
   <title>El Tarot de Alabbioke — Horóscopo y Oráculo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-deep: #070913;
@@ -25,7 +25,7 @@
 
     body {
       min-height: 100vh;
-      font-family: 'Pinyon Script', 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Cinzel', Georgia, serif;
       color: var(--text);
       background-color: var(--bg-deep);
       background-image:
@@ -82,12 +82,12 @@
     }
 
     .titulo-oro {
-      font-family: 'Cinzel', Georgia, serif;
-      font-weight: 800;
-      font-size: clamp(1.75rem, 4.2vw, 2.9rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
+      font-family: 'Pinyon Script', cursive;
+      font-weight: 400;
+      font-size: clamp(2.8rem, 7.2vw, 4.4rem);
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+      margin-bottom: 6px;
       background: linear-gradient(
         115deg,
         #b87b1e 0%,
@@ -103,7 +103,7 @@
       background-clip: text;
       color: transparent;
       filter:
-        drop-shadow(0 0 10px rgba(242, 190, 84, 0.45))
+        drop-shadow(0 0 12px rgba(242, 190, 84, 0.5))
         drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
       animation: brilloOro 6s linear infinite;
     }
@@ -114,7 +114,7 @@
     }
 
     .frase-guia {
-      font-family: 'Pinyon Script', 'Cormorant Garamond', cursive;
+      font-family: 'Pinyon Script', cursive;
       color: var(--gold-light);
       font-size: clamp(1.55rem, 3vw, 2.15rem);
       letter-spacing: 0.03em;
@@ -135,20 +135,20 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      min-height: 48px;
-      flex: 0 1 215px;
+      min-height: 52px;
+      flex: 0 1 220px;
       background: var(--glass-btn);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       color: var(--text);
       border: 1px solid var(--gold-soft);
-      padding: 10px 14px;
+      padding: 8px 14px;
       border-radius: 14px;
       cursor: pointer;
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 0.84rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
+      font-family: 'Pinyon Script', cursive;
+      font-size: 1.55rem;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
       text-decoration: none;
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
@@ -172,7 +172,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
     .signo-card {
@@ -206,18 +206,63 @@
     }
 
     .signo-nombre {
-      font-family: 'Cinzel', Georgia, serif;
-      font-weight: 700;
-      font-size: 0.92rem;
+      font-family: 'Pinyon Script', cursive;
+      font-size: 1.55rem;
+      line-height: 1.15;
       color: var(--gold-light);
     }
 
     .signo-fechas {
-      font-family: 'Pinyon Script', 'Cormorant Garamond', cursive;
-      font-size: 1.28rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.76rem;
       color: var(--muted);
-      line-height: 1.2;
+      line-height: 1.35;
+      margin-top: 2px;
     }
+
+    .galeria-salteada {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 22px 26px;
+      padding: 16px 8px 12px;
+    }
+
+    .img-salteada {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--gold-soft);
+      background: var(--panel-bg);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(242, 190, 84, 0.16);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .img-salteada:hover {
+      border-color: var(--gold-light);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(242, 190, 84, 0.32);
+    }
+
+    .img-salteada img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .salto-1 { width: 175px; height: 175px; transform: translateY(-12px) rotate(-3deg); }
+    .salto-2 { width: 185px; height: 165px; transform: translateY(14px) rotate(2.5deg); }
+    .salto-3 { width: 170px; height: 175px; transform: translateY(-15px) rotate(3.5deg); }
+    .salto-4 { width: 145px; height: 195px; transform: translateY(10px) rotate(-2.5deg); }
+    .salto-5 { width: 145px; height: 200px; transform: translateY(-8px) rotate(3deg); }
+    .salto-6 { width: 150px; height: 195px; transform: translateY(15px) rotate(-3.5deg); }
+
+    .salto-1:hover { transform: translateY(-16px) rotate(-1deg) scale(1.03); }
+    .salto-2:hover { transform: translateY(10px) rotate(0deg) scale(1.03); }
+    .salto-3:hover { transform: translateY(-19px) rotate(1deg) scale(1.03); }
+    .salto-4:hover { transform: translateY(6px) rotate(0deg) scale(1.03); }
+    .salto-5:hover { transform: translateY(-12px) rotate(1deg) scale(1.03); }
+    .salto-6:hover { transform: translateY(11px) rotate(-1deg) scale(1.03); }
 
     .panel {
       background: var(--panel-bg);
@@ -230,17 +275,19 @@
     }
 
     .panel h2 {
-      font-family: 'Cinzel', Georgia, serif;
+      font-family: 'Pinyon Script', cursive;
+      font-weight: 400;
       color: var(--gold-light);
-      margin-bottom: 8px;
-      font-size: 1.3rem;
+      margin-bottom: 6px;
+      font-size: 2.15rem;
+      line-height: 1.2;
       text-shadow: 0 0 10px rgba(242, 190, 84, 0.25);
     }
 
     .panel > p {
-      font-family: 'Pinyon Script', 'Cormorant Garamond', cursive;
-      font-size: 1.45rem;
-      line-height: 1.35;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.94rem;
+      line-height: 1.6;
     }
 
     .bloque-detalle {
@@ -250,33 +297,20 @@
     }
 
     .bloque-detalle h3 {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 0.92rem;
+      font-family: 'Pinyon Script', cursive;
+      font-weight: 400;
+      font-size: 1.65rem;
+      line-height: 1.2;
       color: var(--gold-mid);
       margin-bottom: 6px;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
     }
 
     .bloque-detalle p {
-      font-family: 'Pinyon Script', 'Cormorant Garamond', cursive;
-      color: var(--text);
-      line-height: 1.35;
-      font-size: 1.55rem;
-    }
-
-    .item-tienda-box {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid var(--gold-soft);
-      background: rgba(10, 14, 28, 0.42);
-    }
-
-    .item-tienda-titulo {
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 1.02rem;
-      color: var(--gold-light);
-      margin-bottom: 6px;
+      color: var(--text);
+      line-height: 1.62;
+      font-size: 0.92rem;
     }
 
     .acciones-panel {
@@ -291,13 +325,12 @@
     .acciones-panel .btn-tienda {
       flex: 0 1 auto;
       width: auto;
-      padding: 10px 22px;
+      padding: 8px 24px;
     }
 
     .precio-tag {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-family: 'Pinyon Script', cursive;
+      font-size: 1.7rem;
       color: var(--gold-light);
     }
   </style>
@@ -323,44 +356,7 @@
 
     <section id="diario" class="seccion activa">
       <div class="grid-signos" id="gridSignos"></div>
-
-      <div class="panel" id="detalleSigno">
-        <h2 id="tituloSigno">Pulsa tu signo zodiacal</h2>
-        <p id="subtituloSigno" style="color: var(--muted);">Toca cualquiera de los 12 signos para revelar el mensaje del pilar, el consejo del día, el baño aconsejado y el ítem de la tienda.</p>
-
-        <div id="contenidoSigno" style="display: none;">
-          <div class="bloque-detalle">
-            <h3>Santo / Pilar que da el mensaje</h3>
-            <p id="textoSanto"></p>
-          </div>
-
-          <div class="bloque-detalle">
-            <h3>Consejo del día</h3>
-            <p id="textoConsejo"></p>
-          </div>
-
-          <div class="bloque-detalle">
-            <h3>Energía que defiende hoy</h3>
-            <p id="textoDefensor"></p>
-          </div>
-
-          <div class="bloque-detalle">
-            <h3>Baño aconsejado</h3>
-            <p id="textoBano"></p>
-          </div>
-
-          <div class="bloque-detalle">
-            <h3>Ítem de la tienda recomendado</h3>
-            <div class="item-tienda-box">
-              <div class="item-tienda-titulo" id="tituloItemTienda"></div>
-              <p id="descItemTienda"></p>
-              <div class="acciones-panel">
-                <a id="enlaceItemTienda" class="btn-tienda" href="https://shop.misticosuniversos.com" target="_blank" rel="noopener">Ver en la tienda</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="galeria-salteada" id="galeriaSalteada"></div>
     </section>
 
     <section id="mensual" class="seccion">
@@ -402,165 +398,29 @@
 
   <script>
     const carpetaSignos = 'signos/';
-    const tiendaBase = 'https://shop.misticosuniversos.com';
 
     const signos = [
-      {
-        id: 'aries',
-        nombre: 'Aries',
-        fechas: '21 mar – 19 abr',
-        imagen: `${carpetaSignos}aries.jpg`,
-        santo: 'Elegguá / San Antonio de Abad — Pilar que abre y guarda los caminos.',
-        consejo: 'Avanza con valentía y decisión hacia lo que deseas lograr, pero cuida que el impulso o la prisa no te hagan pasar por alto detalles importantes ni respuestas que merecen calma.',
-        defensor: 'Energía de apertura, coraje y guía en los cruces que ayuda a despejar trabas y mantenerte firme cuando surge algún contratiempo en tu camino.',
-        bano: 'Baño de armonización y fuerza con hierbas aromáticas secas para renovar tu impulso, aclarar el ánimo y prepararte para recibir buenas noticias con serenidad.',
-        itemNombre: 'Abrecaminos y Baño de Fuerza',
-        itemDesc: 'Una opción ideal para acompañar este empuje, armonizar el ambiente y sostener la apertura de caminos cuando buscas dar un paso firme.',
-        itemUrl: tiendaBase
-      },
-      {
-        id: 'tauro',
-        nombre: 'Tauro',
-        fechas: '20 abr – 20 may',
-        imagen: `${carpetaSignos}tauro.jpg`,
-        santo: 'Obbatalá / Virgen de las Mercedes — Pilar de paz, pureza y firmeza.',
-        consejo: 'Sostén tu ritmo con calma y confianza; lo que se construye sin apresuramientos y con constancia se vuelve más firme, seguro y duradero en el tiempo.',
-        defensor: 'Energía de estabilidad, serenidad y resguardo que protege tu hogar, tu paz mental y la firmeza de lo que has ido levantando.',
-        bano: 'Baño de serenidad y apertura con hierbas dulces para calmar tensiones acumuladas, suavizar el entorno y devolver la tranquilidad al espíritu.',
-        itemNombre: 'Baño Dulce de Paz y Estabilidad',
-        itemDesc: 'Pensado para suavizar las cargas del día, traer armonía a tu espacio y acompañar una etapa de mayor calma y seguridad.',
-        itemUrl: tiendaBase
-      },
-      {
-        id: 'geminis',
-        nombre: 'Géminis',
-        fechas: '21 may – 20 jun',
-        imagen: `${carpetaSignos}geminis.jpg`,
-        santo: 'Los Ibeyis / San Cosme y San Damián — Pilares de equilibrio y doble camino.',
-        consejo: 'Elige con cuidado tus palabras y no cargues con rumores, dudas ajenas ni preocupaciones que no te corresponden; la claridad llega cuando simplificas.',
-        defensor: 'Energía de lucidez, equilibrio y comunicación limpia que ayuda a ordenar los pensamientos y a elegir con acierto entre distintas opciones.',
-        bano: 'Baño refrescante de claridad mental con hierbas ligeras para despejar el entorno, aliviar el cansancio mental y recuperar el enfoque.',
-        itemNombre: 'Esencia y Baño de Claridad',
-        itemDesc: 'Acompaña los momentos de decisión, favorece la ligereza mental y ayuda a mantener el equilibrio frente a los cambios.',
-        itemUrl: tiendaBase
-      },
-      {
-        id: 'cancer',
-        nombre: 'Cáncer',
-        fechas: '21 jun – 22 jul',
-        imagen: `${carpetaSignos}cancer.jpg`,
-        santo: 'Yemayá / Virgen de Regla — Pilar maternal de las aguas y el amparo.',
-        consejo: 'Protege tu paz interior y pon límites suaves y firmes allí donde sientas que entregas más de lo que recibes; cuidar de ti también es una forma de amar.',
-        defensor: 'Energía protectora de agua, abrigo y ternura que resguarda tu sensibilidad, tu familia y la armonía de tu espacio íntimo.',
-        bano: 'Baño de limpieza suave y descanso emocional para soltar cargas del día, apaciguar las mareas del ánimo y dormir con mayor paz.',
-        itemNombre: 'Baño de Aguas y Amparo',
-        itemDesc: 'Favorece el descanso emocional, el abrigo espiritual y la serenidad dentro del hogar en días de mayor sensibilidad.',
-        itemUrl: tiendaBase
-      },
-      {
-        id: 'leo',
-        nombre: 'Leo',
-        fechas: '23 jul – 22 ago',
-        imagen: `${carpetaSignos}leo.jpg`,
-        santo: 'Shangó / Santa Bárbara — Pilar de justicia, valor y corona real.',
-        consejo: 'Brilla con autenticidad y nobleza sin necesitar demostrar nada a nadie; cuando actúas con rectitud y corazón abierto, tu propia presencia habla por sí sola.',
-        defensor: 'Energía de liderazgo noble, valentía y firmeza que acompaña tus decisiones y te da respaldo en momentos donde hace falta carácter.',
-        bano: 'Baño revitalizante con hierbas cálidas para atraer confianza, elevar el ánimo y renovar tu presencia con calidez y seguridad.',
-        itemNombre: 'Baño Real de Valor y Luz',
-        itemDesc: 'Diseñado para reavivar la confianza personal, acompañar proyectos importantes y renovar la vitalidad con fuerza serena.',
-        itemUrl: tiendaBase
-      },
-      {
-        id: 'virgo',
-        nombre: 'Virgo',
-        fechas: '23 ago – 22 sep',
-        imagen: `${carpetaSignos}virgo.jpg`,
-        santo: 'Orula / San Francisco de Asís — Pilar de sabiduría, consejo y orden.',
-        consejo: 'Suelta la autoexigencia excesiva y el afán de controlarlo todo: hacer lo necesario con cariño y medida vale mucho más que agotarte buscando perfección.',
-        defensor: 'Energía de orden, sabiduría práctica y discernimiento que te ayuda a ver con claridad qué conviene atender primero y qué dejar fluir.',
-        bano: 'Baño de purificación y equilibrio con hierbas limpiadoras para bajar el estrés, descansar la mente y recuperar el centro.',
-        itemNombre: 'Baño de Consejo y Equilibrio',
-        itemDesc: 'Ayuda a soltar tensiones, ordenar prioridades con calma y acompañar una rutina más armónica y liviana.',
-        itemUrl: tiendaBase
-      },
-      {
-        id: 'libra',
-        nombre: 'Libra',
-        fechas: '23 sep – 22 oct',
-        imagen: `${carpetaSignos}libra.jpg`,
-        santo: 'Oshún / Virgen de la Caridad del Cobre — Pilar de dulzura, armonía y unión.',
-        consejo: 'Busca primero el equilibrio y la paz dentro de ti antes de intentar complacer a todos alrededor; cuando estás en armonía, los acuerdos llegan con naturalidad.',
-        defensor: 'Energía de armonía, dulzura y gracia que suaviza asperezas y te acompaña para tomar acuerdos justos y serenos.',
-        bano: 'Baño de armonía y paz interior con hierbas suaves para restaurar el equilibrio afectivo, endulzar el ambiente y calmar el corazón.',
-        itemNombre: 'Baño de Armonía y Dulzura',
-        itemDesc: 'Acompaña la armonía en los vínculos, la paz interior y la buena disposición en tus relaciones cotidianas.',
-        itemUrl: tiendaBase
-      },
-      {
-        id: 'escorpio',
-        nombre: 'Escorpio',
-        fechas: '23 oct – 21 nov',
-        imagen: `${carpetaSignos}escorpio.jpg`,
-        santo: 'Oyá / Virgen de la Candelaria — Pilar de transformación y viento limpio.',
-        consejo: 'Observa en silencio antes de actuar y deja ir con confianza aquello que ya cumplió su ciclo; lo nuevo necesita espacio limpio para florecer.',
-        defensor: 'Energía profunda de transformación y resguardo que limpia lo pesado y te protege frente a lo oculto o confuso.',
-        bano: 'Baño de descarga y renovación con hierbas protectoras para limpiar lo denso, renovar el aire alrededor y empezar con mayor ligereza.',
-        itemNombre: 'Baño de Descarga y Renovación',
-        itemDesc: 'Apoya la limpieza energética para cerrar etapas, soltar lo que pesa y abrir un ciclo más limpio y despejado.',
-        itemUrl: tiendaBase
-      },
-      {
-        id: 'sagitario',
-        nombre: 'Sagitario',
-        fechas: '22 nov – 21 dic',
-        imagen: `${carpetaSignos}sagitario.jpg`,
-        santo: 'Aggayú / San Cristóbal — Pilar de fuerza grande y travesía firme.',
-        consejo: 'Mantén la mirada puesta en tus metas y horizontes, pero cumple primero con lo que tienes pendiente hoy para avanzar sobre terreno firme.',
-        defensor: 'Energía expansiva, firme y de guía que abre oportunidades, sostiene las travesías y reaviva el buen ánimo.',
-        bano: 'Baño de apertura de caminos con hierbas aromáticas para activar tu energía, despejar el rumbo y recibir el día con entusiasmo.',
-        itemNombre: 'Baño de Travesía y Expansión',
-        itemDesc: 'Ideal para acompañar viajes, nuevos comienzos y proyectos que requieren fuerza grande y visión clara.',
-        itemUrl: tiendaBase
-      },
-      {
-        id: 'capricornio',
-        nombre: 'Capricornio',
-        fechas: '22 dic – 19 ene',
-        imagen: `${carpetaSignos}capricornio.jpg`,
-        santo: 'Babalu Ayé / San Lázaro — Pilar de sanación, resistencia y misericordia.',
-        consejo: 'Permítete pausas reales y escucha las señales de tu cuerpo; tu disciplina y paciencia ya están rindiendo frutos paso a paso.',
-        defensor: 'Energía firme, compasiva y de respaldo que sostiene tus proyectos a largo plazo y acompaña los procesos de sanación y resistencia.',
-        bano: 'Baño de fortaleza y descanso con hierbas reconfortantes para recuperar fuerzas, aliviar el cansancio y renovar la calma.',
-        itemNombre: 'Baño de Fortaleza y Alivio',
-        itemDesc: 'Pensado para recuperar fuerzas, cuidar el bienestar físico y sostener la constancia sin agotarte.',
-        itemUrl: tiendaBase
-      },
-      {
-        id: 'acuario',
-        nombre: 'Acuario',
-        fechas: '20 ene – 18 feb',
-        imagen: `${carpetaSignos}acuario.jpg`,
-        santo: 'Oggún / San Pedro — Pilar de trabajo, forja y decisión.',
-        consejo: 'Comparte tus ideas distintas sin aislarte y dales forma con hechos concretos; hay quienes valoran exactamente tu visión y tu manera de resolver.',
-        defensor: 'Energía de empuje, trabajo y renovación que forja caminos útiles y trae aire fresco a tu rutina diaria.',
-        bano: 'Baño de renovación y ligereza con hierbas frescas para aclarar tu rumbo, renovar la energía y darle impulso a lo que estás creando.',
-        itemNombre: 'Baño de Impulso y Trabajo',
-        itemDesc: 'Acompaña la acción firme, la concreción de metas y la energía fresca necesaria para sacar adelante tus planes.',
-        itemUrl: tiendaBase
-      },
-      {
-        id: 'piscis',
-        nombre: 'Piscis',
-        fechas: '19 feb – 20 mar',
-        imagen: `${carpetaSignos}piscis.jpg`,
-        santo: 'Inle / San Rafael Arcángel — Pilar de medicina espiritual, luz y guía.',
-        consejo: 'Confía en tu intuición y sensibilidad, pero mantén los pies en la tierra al tomar acuerdos concretos para que tus sueños se vuelvan reales.',
-        defensor: 'Energía compasiva, luminosa y espiritual que acompaña tus sueños, cuida tu sensibilidad y te brinda guía en momentos de duda.',
-        bano: 'Baño de calma y protección espiritual con hierbas suaves para armonizar, elevar la paz interior y proteger tu energía.',
-        itemNombre: 'Baño de Luz y Guía Espiritual',
-        itemDesc: 'Favorece la calma interior, la intuición serena y el resguardo espiritual en jornadas de mayor recogimiento.',
-        itemUrl: tiendaBase
-      }
+      { id: 'aries', nombre: 'Aries', fechas: '21 mar – 19 abr', imagen: `${carpetaSignos}aries.jpg` },
+      { id: 'tauro', nombre: 'Tauro', fechas: '20 abr – 20 may', imagen: `${carpetaSignos}tauro.jpg` },
+      { id: 'geminis', nombre: 'Géminis', fechas: '21 may – 20 jun', imagen: `${carpetaSignos}geminis.jpg` },
+      { id: 'cancer', nombre: 'Cáncer', fechas: '21 jun – 22 jul', imagen: `${carpetaSignos}cancer.jpg` },
+      { id: 'leo', nombre: 'Leo', fechas: '23 jul – 22 ago', imagen: `${carpetaSignos}leo.jpg` },
+      { id: 'virgo', nombre: 'Virgo', fechas: '23 ago – 22 sep', imagen: `${carpetaSignos}virgo.jpg` },
+      { id: 'libra', nombre: 'Libra', fechas: '23 sep – 22 oct', imagen: `${carpetaSignos}libra.jpg` },
+      { id: 'escorpio', nombre: 'Escorpio', fechas: '23 oct – 21 nov', imagen: `${carpetaSignos}escorpio.jpg` },
+      { id: 'sagitario', nombre: 'Sagitario', fechas: '22 nov – 21 dic', imagen: `${carpetaSignos}sagitario.jpg` },
+      { id: 'capricornio', nombre: 'Capricornio', fechas: '22 dic – 19 ene', imagen: `${carpetaSignos}capricornio.jpg` },
+      { id: 'acuario', nombre: 'Acuario', fechas: '20 ene – 18 feb', imagen: `${carpetaSignos}acuario.jpg` },
+      { id: 'piscis', nombre: 'Piscis', fechas: '19 feb – 20 mar', imagen: `${carpetaSignos}piscis.jpg` }
+    ];
+
+    const imagenesSalteadas = [
+      { src: 'velas.png', alt: 'Velas rituales' },
+      { src: 'cascarilla.png', alt: 'Cascarilla' },
+      { src: 'OIP.png', alt: 'Elemento ritual OIP' },
+      { src: `${carpetaSignos}cancer.jpg`, alt: 'Signo Cáncer' },
+      { src: `${carpetaSignos}libra.jpg`, alt: 'Signo Libra' },
+      { src: `${carpetaSignos}piscis.jpg`, alt: 'Signo Piscis' }
     ];
 
     const gridSignos = document.getElementById('gridSignos');
@@ -573,25 +433,21 @@
         <div class="signo-nombre">${signo.nombre}</div>
         <div class="signo-fechas">${signo.fechas}</div>
       `;
-      card.addEventListener('click', () => seleccionarSigno(signo, card));
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.signo-card').forEach(c => c.classList.remove('seleccionado'));
+        card.classList.add('seleccionado');
+      });
       gridSignos.appendChild(card);
     });
 
-    function seleccionarSigno(signo, cardEl) {
-      document.querySelectorAll('.signo-card').forEach(c => c.classList.remove('seleccionado'));
-      if (cardEl) cardEl.classList.add('seleccionado');
+    const galeriaSalteada = document.getElementById('galeriaSalteada');
 
-      document.getElementById('tituloSigno').textContent = `${signo.nombre} (${signo.fechas})`;
-      document.getElementById('subtituloSigno').textContent = 'Guía diaria de El Tarot de Alabbioke';
-      document.getElementById('textoSanto').textContent = signo.santo;
-      document.getElementById('textoConsejo').textContent = signo.consejo;
-      document.getElementById('textoDefensor').textContent = signo.defensor;
-      document.getElementById('textoBano').textContent = signo.bano;
-      document.getElementById('tituloItemTienda').textContent = signo.itemNombre;
-      document.getElementById('descItemTienda').textContent = signo.itemDesc;
-      document.getElementById('enlaceItemTienda').href = signo.itemUrl || tiendaBase;
-      document.getElementById('contenidoSigno').style.display = 'block';
-    }
+    imagenesSalteadas.forEach((item, index) => {
+      const box = document.createElement('div');
+      box.className = `img-salteada salto-${(index % 6) + 1}`;
+      box.innerHTML = `<img src="${item.src}" alt="${item.alt}" onerror="this.parentElement.style.display='none'" />`;
+      galeriaSalteada.appendChild(box);
+    });
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
