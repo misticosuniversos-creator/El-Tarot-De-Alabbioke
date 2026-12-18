@@ -245,15 +245,15 @@
     .acciones-panel { margin-top: 16px; display: flex; justify-content: center; }
     .acciones-panel .btn-tienda { flex: 0 1 auto; padding: 8px 26px; }
 
-    .zona-abanico { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255, 240, 184, 0.18); }
+    .zona-abanico { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255, 240, 184, 0.18); }
     .aviso-reserva { font-size: 9px !important; line-height: 1.35 !important; opacity: 0.72 !important; color: var(--muted); display: block; width: 100%; max-width: 340px; margin: 8px auto 0; text-align: center; white-space: normal; overflow-wrap: break-word; }
     .aviso-reserva.desbloqueado { color: var(--gold-light); }
 
     .abanico-wrapper {
       position: relative;
       width: 100%;
-      max-width: 560px;
-      height: 165px;
+      max-width: 540px;
+      height: 158px;
       margin: 0px auto;
       display: flex;
       justify-content: center;
@@ -262,7 +262,7 @@
 
     .carta-abanico {
       position: absolute;
-      bottom: 24px;
+      bottom: 26px;
       width: 62px;
       height: 104px;
       border-radius: 10px;
@@ -368,9 +368,10 @@
 
         <div class="zona-abanico">
             <div class="abanico-wrapper" id="abanicoCartas" aria-label="Abanico de cartas"></div>
-            <p class="aviso-reserva" id="avisoReserva">
-              Solo puedes tocar y ver tus cartas si ya hiciste la reservación de $16. Si tocas el abanico sin reservar, te enviará a la tienda.
-            </p>
+            <p class="aviso-reserva" id="avisoReserva" style="max-width: 34ch; margin: 8px auto 0; text-align: center; white-space: normal;">
+  Solo puedes tocar y ver tus cartas si ya hiciste la reservación de $16.<br>
+  Si tocas el abanico sin reservar, te enviará a la tienda.
+</p>
             <div class="estado-seleccion" id="estadoSeleccion"></div>
           </div>
       </div>
