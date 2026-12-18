@@ -232,8 +232,10 @@
 
     .cierre-bendicion {
       margin-top: 14px;
-      font-family: 'Pinyon Script', cursive;
-      font-size: 1.65rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       color: var(--gold-light);
     }
 
@@ -265,11 +267,18 @@
       height: 112px;
       border-radius: 10px;
       border: 1px solid var(--gold-soft);
-      background: radial-gradient(circle at center, rgba(242, 190, 84, 0.24), rgba(10, 14, 28, 0.92)), linear-gradient(145deg, #1b162b, #090c18);
+      background:
+        linear-gradient(145deg, rgba(7, 9, 19, 0.35), rgba(7, 9, 19, 0.55)),
+        url('portada.jpg') center / cover no-repeat;
       transform-origin: 50% 155%;
       cursor: pointer;
-      opacity: 0.82;
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      opacity: 0.88;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .carta-abanico:hover {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 18px rgba(242, 190, 84, 0.45);
     }
 
     .carta-abanico::after {
@@ -280,11 +289,12 @@
       align-items: center;
       justify-content: center;
       color: var(--gold-mid);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
     }
 
     .abanico-habilitado .carta-abanico { opacity: 1; }
     .carta-abanico.elegida { border-color: var(--gold-light); box-shadow: 0 0 22px rgba(255, 240, 184, 0.55); }
-    .estado-seleccion { font-size: 0.84rem; color: var(--gold-mid); min-height: 24px; margin-top: 6px; }
+    .estado-seleccion { display: none; }
 
     .galeria-salteada {
       display: flex;
@@ -481,7 +491,6 @@
 
     const abanicoEl = document.getElementById('abanicoCartas');
     const avisoReservaEl = document.getElementById('avisoReserva');
-    const estadoSeleccionEl = document.getElementById('estadoSeleccion');
     const paramsURL = new URLSearchParams(window.location.search);
     const reservaConfirmada = paramsURL.get('reservado') === '1' || window.location.hash === '#reservado';
 
@@ -492,7 +501,6 @@
       abanicoEl.classList.add('abanico-habilitado');
       avisoReservaEl.classList.add('desbloqueado');
       avisoReservaEl.textContent = 'Reservación confirmada: toca hasta 3 cartas del abanico para tu lectura.';
-      estadoSeleccionEl.textContent = 'Selecciona hasta 3 cartas del abanico (Pasado, Presente y Futuro).';
     }
 
     function posicionarAbanico() {
@@ -505,61 +513,4 @@
         const offset = i - centro;
         const angulo = offset * 4.2;
         const x = offset * separacion;
-        const levantada = carta.classList.contains('elegida') ? -18 : 0;
-        carta.style.transform = `translateX(${x}px) translateY(${levantada}px) rotate(${angulo}deg)`;
-        carta.style.zIndex = carta.classList.contains('elegida') ? 20 + i : i + 1;
-      });
-    }
-
-    for (let i = 0; i < totalCartasAbanico; i++) {
-      const carta = document.createElement('button');
-      carta.type = 'button';
-      carta.className = 'carta-abanico';
-      carta.setAttribute('aria-label', `Carta ${i + 1} del abanico`);
-      carta.dataset.indice = i + 1;
-
-      carta.addEventListener('click', () => {
-        if (!reservaConfirmada) {
-          estadoSeleccionEl.textContent = 'Para ver y tocar las cartas debes realizar tu reservación de $16 en la tienda...';
-          window.location.href = urlTienda;
-          return;
-        }
-
-        const numCarta = i + 1;
-        if (cartasElegidas.includes(numCarta)) {
-          cartasElegidas = cartasElegidas.filter(n => n !== numCarta);
-          carta.classList.remove('elegida');
-        } else {
-          if (cartasElegidas.length >= 3) {
-            const primera = cartasElegidas.shift();
-            const prevCarta = abanicoEl.querySelector(`.carta-abanico[data-indice="${primera}"]`);
-            if (prevCarta) prevCarta.classList.remove('elegida');
-          }
-          cartasElegidas.push(numCarta);
-          carta.classList.add('elegida');
-        }
-
-        posicionarAbanico();
-        estadoSeleccionEl.textContent = cartasElegidas.length === 0
-          ? 'Selecciona hasta 3 cartas del abanico (Pasado, Presente y Futuro).'
-          : `Cartas elegidas (${cartasElegidas.length}/3): #${cartasElegidas.join(', #')}`;
-      });
-
-      abanicoEl.appendChild(carta);
-    }
-
-    window.addEventListener('resize', posicionarAbanico);
-    posicionarAbanico();
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('activa'));
-        document.querySelectorAll('.seccion').forEach(s => s.classList.remove('activa'));
-        btn.classList.add('activa');
-        document.getElementById(btn.dataset.tab).classList.add('activa');
-        if (btn.dataset.tab === 'tirada3') setTimeout(posicionarAbanico, 20);
-      });
-    });
-  </script>
-</body>
-</html>
+        const levantada
