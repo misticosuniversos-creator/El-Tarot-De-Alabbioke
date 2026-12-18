@@ -513,4 +513,57 @@
         const offset = i - centro;
         const angulo = offset * 4.2;
         const x = offset * separacion;
-        const levantada
+        const levantada = carta.classList.contains('elegida') ? -18 : 0;
+        carta.style.transform = `translateX(${x}px) translateY(${levantada}px) rotate(${angulo}deg)`;
+        carta.style.zIndex = carta.classList.contains('elegida') ? 20 + i : i + 1;
+      });
+    }
+
+    for (let i = 0; i < totalCartasAbanico; i++) {
+      const carta = document.createElement('button');
+      carta.type = 'button';
+      carta.className = 'carta-abanico';
+      carta.setAttribute('aria-label', `Carta ${i + 1} del abanico`);
+      carta.dataset.indice = i + 1;
+
+      carta.addEventListener('click', () => {
+        if (!reservaConfirmada) {
+          window.location.href = urlTienda;
+          return;
+        }
+
+        const numCarta = i + 1;
+        if (cartasElegidas.includes(numCarta)) {
+          cartasElegidas = cartasElegidas.filter(n => n !== numCarta);
+          carta.classList.remove('elegida');
+        } else {
+          if (cartasElegidas.length >= 3) {
+            const primera = cartasElegidas.shift();
+            const prevCarta = abanicoEl.querySelector(`.carta-abanico[data-indice="${primera}"]`);
+            if (prevCarta) prevCarta.classList.remove('elegida');
+          }
+          cartasElegidas.push(numCarta);
+          carta.classList.add('elegida');
+        }
+
+        posicionarAbanico();
+      });
+
+      abanicoEl.appendChild(carta);
+    }
+
+    window.addEventListener('resize', posicionarAbanico);
+    posicionarAbanico();
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('activa'));
+        document.querySelectorAll('.seccion').forEach(s => s.classList.remove('activa'));
+        btn.classList.add('activa');
+        document.getElementById(btn.dataset.tab).classList.add('activa');
+        if (btn.dataset.tab === 'tirada3') setTimeout(posicionarAbanico, 20);
+      });
+    });
+  </script>
+</body>
+</html>
