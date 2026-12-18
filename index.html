@@ -506,12 +506,12 @@
     function posicionarAbanico() {
       const cartas = abanicoEl.querySelectorAll('.carta-abanico');
       const anchoContenedor = abanicoEl.clientWidth || 700;
-      const separacion = Math.min(44, Math.max(24, (anchoContenedor - 90) / (totalCartasAbanico - 1)));
+      const separacion = Math.min(24, Math.max(12, (anchoContenedor - 90) / (totalCartasAbanico - 1)));
       const centro = (totalCartasAbanico - 1) / 2;
 
       cartas.forEach((carta, i) => {
         const offset = i - centro;
-        const angulo = offset * 4.2;
+        const angulo = offset * 2.2;
         const x = offset * separacion;
         const levantada = carta.classList.contains('elegida') ? -18 : 0;
         carta.style.transform = `translateX(${x}px) translateY(${levantada}px) rotate(${angulo}deg)`;
