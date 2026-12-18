@@ -10,13 +10,12 @@
   <style>
     :root {
       --bg-deep: #070913;
-      --panel-bg: rgba(12, 16, 30, 0.44);
-      --glass-btn: rgba(10, 14, 28, 0.36);
-      --glass-btn-hover: rgba(245, 198, 92, 0.16);
+      --panel-bg: rgba(12, 16, 30, 0.62);
+      --glass-btn: rgba(10, 14, 28, 0.45);
+      --glass-btn-hover: rgba(245, 198, 92, 0.2);
       --gold-light: #fff0b8;
       --gold-mid: #f2be54;
-      --gold-deep: #b87b1e;
-      --gold-soft: rgba(242, 190, 84, 0.36);
+      --gold-soft: rgba(242, 190, 84, 0.38);
       --text: #f7f4ec;
       --muted: #d4cfe3;
     }
@@ -30,7 +29,7 @@
       background-color: var(--bg-deep);
       background-image:
         radial-gradient(circle at top, rgba(242, 190, 84, 0.16), transparent 55%),
-        linear-gradient(to bottom, rgba(7, 9, 19, 0.72), rgba(7, 9, 19, 0.90)),
+        linear-gradient(to bottom, rgba(7, 9, 19, 0.72), rgba(7, 9, 19, 0.92)),
         url('portada.jpg');
       background-size: cover;
       background-position: center;
@@ -61,10 +60,7 @@
       margin: 0 auto;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
+    header { text-align: center; margin-bottom: 24px; }
 
     .portada-banner {
       max-width: 250px;
@@ -75,11 +71,7 @@
       box-shadow: 0 0 26px rgba(242, 190, 84, 0.22);
     }
 
-    .portada-banner img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
+    .portada-banner img { display: block; width: 100%; height: auto; }
 
     .titulo-oro {
       font-family: 'Pinyon Script', cursive;
@@ -88,23 +80,12 @@
       letter-spacing: 0.03em;
       line-height: 1.15;
       margin-bottom: 6px;
-      background: linear-gradient(
-        115deg,
-        #b87b1e 0%,
-        #fff0b8 22%,
-        #f2be54 45%,
-        #ffffff 52%,
-        #e5a93c 72%,
-        #fff0b8 88%,
-        #b87b1e 100%
-      );
+      background: linear-gradient(115deg, #b87b1e 0%, #fff0b8 22%, #f2be54 45%, #ffffff 52%, #e5a93c 72%, #fff0b8 88%, #b87b1e 100%);
       background-size: 220% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter:
-        drop-shadow(0 0 12px rgba(242, 190, 84, 0.5))
-        drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+      filter: drop-shadow(0 0 12px rgba(242, 190, 84, 0.5)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
       animation: brilloOro 6s linear infinite;
     }
 
@@ -117,7 +98,6 @@
       font-family: 'Pinyon Script', cursive;
       color: var(--gold-light);
       font-size: clamp(1.55rem, 3vw, 2.15rem);
-      letter-spacing: 0.03em;
       line-height: 1.25;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
@@ -139,7 +119,6 @@
       flex: 0 1 220px;
       background: var(--glass-btn);
       backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       color: var(--text);
       border: 1px solid var(--gold-soft);
       padding: 8px 14px;
@@ -147,21 +126,14 @@
       cursor: pointer;
       font-family: 'Pinyon Script', cursive;
       font-size: 1.55rem;
-      line-height: 1.15;
-      letter-spacing: 0.02em;
       text-decoration: none;
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
 
     .tab-btn.activa, .tab-btn:hover, .btn-tienda:hover {
       border-color: var(--gold-light);
       background: var(--glass-btn-hover);
       color: var(--gold-light);
-      box-shadow: 0 0 16px rgba(242, 190, 84, 0.25);
-    }
-
-    .btn-tienda:hover {
-      transform: translateY(-1px);
     }
 
     .seccion { display: none; }
@@ -172,7 +144,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 14px;
-      margin-bottom: 30px;
+      margin-bottom: 20px;
     }
 
     .signo-card {
@@ -187,13 +159,13 @@
       text-align: center;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
     .signo-card:hover, .signo-card.seleccionado {
       transform: translateY(-3px);
       border-color: var(--gold-light);
-      box-shadow: 0 0 22px rgba(242, 190, 84, 0.32);
+      box-shadow: 0 0 22px rgba(242, 190, 84, 0.35);
     }
 
     .signo-card img {
@@ -202,7 +174,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
       z-index: 0;
     }
 
@@ -215,12 +186,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: linear-gradient(
-        to bottom,
-        rgba(7, 9, 19, 0.72) 0%,
-        rgba(7, 9, 19, 0.12) 45%,
-        rgba(7, 9, 19, 0.76) 100%
-      );
+      background: linear-gradient(to bottom, rgba(7, 9, 19, 0.72) 0%, rgba(7, 9, 19, 0.12) 45%, rgba(7, 9, 19, 0.78) 100%);
     }
 
     .signo-nombre {
@@ -228,16 +194,97 @@
       font-size: 1.85rem;
       line-height: 1.05;
       color: var(--gold-light);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 10px rgba(242, 190, 84, 0.35);
     }
 
-    .signo-fechas {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 0.72rem;
-      color: var(--text);
-      line-height: 1.25;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+    .signo-fechas { font-size: 0.72rem; color: var(--text); }
+
+    .panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--gold-soft);
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(8px);
     }
+
+    .panel-centrado { text-align: center; }
+
+    .panel h2 {
+      font-family: 'Pinyon Script', cursive;
+      font-weight: 400;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      font-size: 2.25rem;
+    }
+
+    .panel p {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .cartas-linea {
+      color: var(--gold-mid);
+      font-weight: 600;
+      margin-bottom: 10px !important;
+    }
+
+    .cierre-bendicion {
+      margin-top: 14px;
+      font-family: 'Pinyon Script', cursive;
+      font-size: 1.65rem;
+      color: var(--gold-light);
+    }
+
+    .precio-bloque { margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .precio-tag { font-family: 'Pinyon Script', cursive; font-size: 1.75rem; color: var(--gold-light); }
+    .precio-monto { font-size: 1.08rem; font-weight: 700; color: var(--gold-mid); }
+    .acciones-panel { margin-top: 16px; display: flex; justify-content: center; }
+    .acciones-panel .btn-tienda { flex: 0 1 auto; padding: 8px 26px; }
+
+    .zona-abanico { margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255, 240, 184, 0.18); }
+    .aviso-reserva { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+    .aviso-reserva.desbloqueado { color: var(--gold-light); }
+
+    .abanico-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      height: 185px;
+      margin: 10px auto 14px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .carta-abanico {
+      position: absolute;
+      bottom: 8px;
+      width: 68px;
+      height: 112px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-soft);
+      background: radial-gradient(circle at center, rgba(242, 190, 84, 0.24), rgba(10, 14, 28, 0.92)), linear-gradient(145deg, #1b162b, #090c18);
+      transform-origin: 50% 155%;
+      cursor: pointer;
+      opacity: 0.82;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .carta-abanico::after {
+      content: "✦";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-mid);
+    }
+
+    .abanico-habilitado .carta-abanico { opacity: 1; }
+    .carta-abanico.elegida { border-color: var(--gold-light); box-shadow: 0 0 22px rgba(255, 240, 184, 0.55); }
+    .estado-seleccion { font-size: 0.84rem; color: var(--gold-mid); min-height: 24px; margin-top: 6px; }
 
     .galeria-salteada {
       display: flex;
@@ -246,15 +293,6 @@
       align-items: center;
       gap: 24px 36px;
       padding: 18px 10px 14px;
-      background: transparent;
-    }
-
-    .img-salteada {
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      overflow: visible;
-      transition: transform 0.2s ease, filter 0.2s ease;
     }
 
     .img-salteada img {
@@ -262,90 +300,13 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background: transparent;
       mix-blend-mode: screen;
-      filter:
-        drop-shadow(0 0 12px rgba(242, 190, 84, 0.24))
-        drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 0 12px rgba(242, 190, 84, 0.24));
     }
 
     .salto-1 { width: 185px; height: 185px; transform: translateY(-14px) rotate(-3.5deg); }
     .salto-2 { width: 195px; height: 175px; transform: translateY(16px) rotate(3deg); }
     .salto-3 { width: 180px; height: 180px; transform: translateY(-10px) rotate(4deg); }
-
-    .salto-1:hover { transform: translateY(-18px) rotate(-1deg) scale(1.04); }
-    .salto-2:hover { transform: translateY(12px) rotate(0deg) scale(1.04); }
-    .salto-3:hover { transform: translateY(-14px) rotate(1deg) scale(1.04); }
-
-    .panel {
-      background: var(--panel-bg);
-      border: 1px solid var(--gold-soft);
-      border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 20px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    .panel h2 {
-      font-family: 'Pinyon Script', cursive;
-      font-weight: 400;
-      color: var(--gold-light);
-      margin-bottom: 6px;
-      font-size: 2.15rem;
-      line-height: 1.2;
-      text-shadow: 0 0 10px rgba(242, 190, 84, 0.25);
-    }
-
-    .panel > p {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 0.94rem;
-      line-height: 1.6;
-    }
-
-    .bloque-detalle {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 240, 184, 0.16);
-    }
-
-    .bloque-detalle h3 {
-      font-family: 'Pinyon Script', cursive;
-      font-weight: 400;
-      font-size: 1.65rem;
-      line-height: 1.2;
-      color: var(--gold-mid);
-      margin-bottom: 6px;
-      letter-spacing: 0.02em;
-    }
-
-    .bloque-detalle p {
-      font-family: 'Cinzel', Georgia, serif;
-      color: var(--text);
-      line-height: 1.62;
-      font-size: 0.92rem;
-    }
-
-    .acciones-panel {
-      margin-top: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .acciones-panel .btn-tienda {
-      flex: 0 1 auto;
-      width: auto;
-      padding: 8px 24px;
-    }
-
-    .precio-tag {
-      font-family: 'Pinyon Script', cursive;
-      font-size: 1.7rem;
-      color: var(--gold-light);
-    }
   </style>
 </head>
 <body>
@@ -362,48 +323,45 @@
 
     <nav class="nav-tabs">
       <button class="tab-btn activa" data-tab="semanal">Horóscopo Semanal</button>
-      <button class="tab-btn" data-tab="mensual">Horóscopo Mensual</button>
       <button class="tab-btn" data-tab="tirada3">Tirada de 3 Cartas</button>
       <a class="btn-tienda" href="https://shop.misticosuniversos.com" target="_blank" rel="noopener">Ir a la Tienda</a>
     </nav>
 
     <section id="semanal" class="seccion activa">
       <div class="grid-signos" id="gridSignos"></div>
+
+      <div class="panel panel-centrado" id="cajaLecturaSigno" style="display:none;">
+        <h2 id="tituloSignoSeleccionado"></h2>
+        <p class="cartas-linea" id="cartasSignoSeleccionado"></p>
+        <p id="textoSignoSeleccionado"></p>
+        <p class="cierre-bendicion">Que la luz y la bendición acompañen tu camino. Feliz Navidad.</p>
+      </div>
+
       <div class="galeria-salteada" id="galeriaSalteada"></div>
     </section>
 
-    <section id="mensual" class="seccion">
-      <div class="panel">
-        <h2>Horóscopo Mensual</h2>
-        <p style="color: var(--muted); margin-bottom: 14px;">Visión general del mes y enfoque por elemento para caminar con claridad y serenidad.</p>
-        <div class="bloque-detalle">
-          <h3>Fuego (Aries, Leo, Sagitario)</h3>
-          <p>Este mes trae impulso, iniciativa y deseos de avanzar con mayor fuerza. Enfoca tu energía en metas claras, cuida las palabras cuando haya prisa y permite que el entusiasmo se sostenga con constancia.</p>
-        </div>
-        <div class="bloque-detalle">
-          <h3>Tierra (Tauro, Virgo, Capricornio)</h3>
-          <p>Tiempo de siembra firme, orden práctico y cuidado de lo material y lo cotidiano. Avanza paso a paso, honra tus tiempos de descanso y fortalece aquello que estás construyendo con paciencia.</p>
-        </div>
-        <div class="bloque-detalle">
-          <h3>Aire (Géminis, Libra, Acuario)</h3>
-          <p>Mes de ideas, conversaciones y búsqueda de equilibrio en los acuerdos. Escucha con atención, expresa lo que sientes con claridad y abre espacio a nuevas perspectivas sin dispersarte.</p>
-        </div>
-        <div class="bloque-detalle">
-          <h3>Agua (Cáncer, Escorpio, Piscis)</h3>
-          <p>Etapa de intuición profunda, sensibilidad y limpieza emocional. Suelta cargas que ya no te corresponden, protege tu tranquilidad interior y deja que tu sentir te guíe con suavidad.</p>
-        </div>
-      </div>
-    </section>
-
     <section id="tirada3" class="seccion">
-      <div class="panel">
+      <div class="panel panel-centrado">
         <h2>Tirada Personalizada de 3 Cartas</h2>
-        <p style="margin-bottom: 12px;">
-          Una lectura enfocada en <strong>pasado / raíz</strong>, <strong>presente / situación actual</strong> y <strong>camino / consejo</strong>, acompañada del mensaje de los pilares y recomendación de baño según lo que salga en tu consulta.
+        <p>
+          Una lectura enfocada en pasado, presente y futuro acompañada de un consejo por un santo o pilar junto a un baño dependiendo su mensaje.
         </p>
-        <div class="precio-tag">Consulta disponible en tienda</div>
+
+        <div class="precio-bloque">
+          <div class="precio-tag">Consulta disponible en tienda</div>
+          <div class="precio-monto">Por solo $16</div>
+        </div>
+
         <div class="acciones-panel">
           <a class="btn-tienda" href="https://shop.misticosuniversos.com" target="_blank" rel="noopener">Reservar tirada de 3 cartas</a>
+        </div>
+
+        <div class="zona-abanico">
+          <p class="aviso-reserva" id="avisoReserva">
+            Solo puedes tocar y ver tus cartas si ya hiciste la reservación de $16. Si tocas el abanico sin reservar, te enviará a la tienda.
+          </p>
+          <div class="abanico-wrapper" id="abanicoCartas" aria-label="Abanico de cartas"></div>
+          <div class="estado-seleccion" id="estadoSeleccion"></div>
         </div>
       </div>
     </section>
@@ -411,6 +369,7 @@
 
   <script>
     const carpetaSignos = 'signos/';
+    const urlTienda = 'https://shop.misticosuniversos.com';
 
     const signos = [
       { id: 'aries', nombre: 'Aries', fechas: '21 mar – 19 abr', imagen: `${carpetaSignos}aries.jpg` },
@@ -427,13 +386,59 @@
       { id: 'piscis', nombre: 'Piscis', fechas: '19 feb – 20 mar', imagen: `${carpetaSignos}piscis.jpg` }
     ];
 
-    const imagenesSalteadas = [
-      { src: 'velas.png', alt: 'Velas rituales' },
-      { src: 'cascarilla.png', alt: 'Cascarilla' },
-      { src: 'OIP.png', alt: 'Collares rituales' }
-    ];
+    const lecturasSemana = {
+      aries: {
+        cartas: '8 de Bastos · 2 de Espadas · 3 de Copas',
+        texto: 'Semana de mucho movimiento, Aries. Llegan noticias rápidas y mensajes que esperabas, y todo se acelera de golpe. En el medio hay una decisión que todavía no ves clara: no te apures a decidir con los ojos cerrados, tómate tu momento. La semana cierra en alegría, con celebración, amistades y buena compañía. En estos días de fiesta, tu corazón se llena compartiendo con los tuyos.'
+      },
+      tauro: {
+        cartas: '3 de Espadas · 2 de Espadas · As de Copas · Caballero de Espadas',
+        texto: 'Tauro, las cartas muestran una tristeza o una desilusión que todavía duele, y una decisión que has estado evitando mirar de frente. Pero no te quedes ahí: el As de Copas trae una bendición emocional, un amor que renace o una alegría nueva para tu corazón. Hacia el final de la semana llega una noticia rápida o una persona que entra con fuerza a mover las cosas. Habla con la verdad y deja que el corazón sane.'
+      },
+      geminis: {
+        cartas: 'Paje de Oros · 9 de Copas · 7 de Espadas',
+        texto: 'Géminis, una oportunidad valiosa llega a tus manos: puede ser un estudio, un proyecto o un nuevo comienzo. Recíbelo con humildad y dedicación, porque el 9 de Copas anuncia un deseo que se cumple y mucha satisfacción. Solo ten cuidado con una persona que no juega limpio o con papeles que no están claros: actúa con inteligencia y discreción, y la victoria es tuya.'
+      },
+      cancer: {
+        cartas: '3 de Bastos · 3 de Oros · Paje de Oros',
+        texto: 'Cáncer, las semillas que sembraste comienzan a dar señales de vida. Es una semana de trabajo en equipo: grandes obras no nacen de manos solitarias, y la unión con otros talentos te abre puertas. El Paje de Oros trae una oportunidad nueva para aprender y crecer. Mantén la confianza: lo que has iniciado sigue creciendo, aunque los resultados tarden un poquito.'
+      },
+      leo: {
+        cartas: 'Paje de Oros · 8 de Oros · 7 de Oros',
+        texto: 'Leo, semana de trabajo y de cosecha. Llega una oportunidad nueva que pide dedicación, y tu esfuerzo constante se nota: el 8 de Oros es la carta del que perfecciona su oficio. El 7 de Oros te pide paciencia, porque los frutos ya están creciendo aunque todavía no los veas. No te desesperes: lo que estás construyendo vale la pena.'
+      },
+      virgo: {
+        cartas: '6 de Oros · 7 de Oros · 10 de Oros',
+        texto: 'Virgo, semana de bendición en lo material. El 6 de Oros habla de dar y recibir con generosidad: una ayuda llega, o tú ayudas a alguien y eso se te devuelve multiplicado. El 7 de Oros pide paciencia con una inversión o un trabajo que ya casi da fruto. Y el 10 de Oros cierra con abundancia, estabilidad y familia unida. En esta Navidad, tu casa se llena de paz.'
+      },
+      libra: {
+        cartas: '3 de Oros · 2 de Oros · 9 de Espadas',
+        texto: 'Libra, el trabajo en equipo te favorece esta semana: colaborar con otros te abre puertas que parecían cerradas. El 2 de Oros te pide equilibrio entre tus responsabilidades y tus deseos, entre trabajar y descansar. Cuidado con las preocupaciones de noche, porque el 9 de Espadas habla de ansiedad e insomnio: la mayoría de esos miedos son más grandes en tu mente que en la realidad. Respira y confía.'
+      },
+      escorpio: {
+        cartas: '2 de Espadas · As de Bastos · 7 de Copas',
+        texto: 'Escorpio, empiezas la semana sin ver clara una decisión, pero el As de Bastos enciende una energía nueva: un comienzo, una pasión, una idea con fuerza. El 7 de Copas muestra muchas opciones y muchos sueños a la vez; no todo lo que brilla es oro. Elige con los pies en la tierra y el corazón despierto, y esa chispa nueva se convierte en algo grande.'
+      },
+      sagitario: {
+        cartas: '5 de Copas · 8 de Bastos · 5 de Oros',
+        texto: 'Sagitario, hay una tristeza por algo que quedó atrás, pero no permitas que ocupe todo tu horizonte: todavía existen bendiciones que permanecen contigo. El 8 de Bastos trae noticias rápidas y movimiento que te saca de ese bajón. Si el dinero se siente apretado, el 5 de Oros te recuerda que no estás solo: busca ayuda y acepta la mano que te tienden. La esperanza vuelve a florecer.'
+      },
+      capricornio: {
+        cartas: '7 de Oros · 8 de Oros · Caballero de Copas',
+        texto: 'Capricornio, semana de esfuerzo con recompensa. Has trabajado con dedicación y paciencia, y los frutos están cerca. El Caballero de Copas trae un mensaje bonito, una propuesta o una persona que llega con el corazón abierto. Permítete recibir cariño, no solo trabajar. En estos días de fiesta, el amor toca tu puerta.'
+      },
+      acuario: {
+        cartas: 'Paje de Espadas · Paje de Oros · As de Espadas · 3 de Bastos',
+        texto: 'Acuario, semana de noticias, ideas nuevas y mucha claridad. Dos pajes anuncian mensajes y oportunidades: una de aprendizaje y otra que te pide estar atento. El As de Espadas trae la verdad que abre caminos: lo que hoy se revela te permite avanzar con confianza. Y el 3 de Bastos confirma que tus planes se expanden. Mira hacia el horizonte, que lo sembrado crece.'
+      },
+      piscis: {
+        cartas: '10 de Espadas · As de Oros · 5 de Bastos',
+        texto: 'Piscis, una etapa llega a su final: el 10 de Espadas marca el cierre de un dolor, ya tocaste fondo y ahora solo queda subir. El As de Oros trae una semilla nueva de prosperidad, una oportunidad material, un comienzo que puede crecer si lo cuidas con paciencia. El 5 de Bastos avisa de desacuerdo o competencia a tu alrededor: no te enredes en discusiones que no te dejan nada, defiende tu paz y cuida esa oportunidad nueva. En esta Navidad, suelta lo que dolió; tu renacimiento comienza.'
+      }
+    };
 
     const gridSignos = document.getElementById('gridSignos');
+    const cajaLectura = document.getElementById('cajaLecturaSigno');
 
     signos.forEach((signo) => {
       const card = document.createElement('div');
@@ -448,12 +453,25 @@
       card.addEventListener('click', () => {
         document.querySelectorAll('.signo-card').forEach(c => c.classList.remove('seleccionado'));
         card.classList.add('seleccionado');
+        const info = lecturasSemana[signo.id];
+        if (info) {
+          document.getElementById('tituloSignoSeleccionado').textContent = `${signo.nombre} · 20 al 26 de diciembre`;
+          document.getElementById('cartasSignoSeleccionado').textContent = info.cartas;
+          document.getElementById('textoSignoSeleccionado').textContent = info.texto;
+          cajaLectura.style.display = 'block';
+          cajaLectura.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       });
       gridSignos.appendChild(card);
     });
 
-    const galeriaSalteada = document.getElementById('galeriaSalteada');
+    const imagenesSalteadas = [
+      { src: 'velas.png', alt: 'Velas rituales' },
+      { src: 'cascarilla.png', alt: 'Cascarilla' },
+      { src: 'OIP.png', alt: 'Collares rituales' }
+    ];
 
+    const galeriaSalteada = document.getElementById('galeriaSalteada');
     imagenesSalteadas.forEach((item, index) => {
       const box = document.createElement('div');
       box.className = `img-salteada salto-${(index % 3) + 1}`;
@@ -461,12 +479,85 @@
       galeriaSalteada.appendChild(box);
     });
 
+    const abanicoEl = document.getElementById('abanicoCartas');
+    const avisoReservaEl = document.getElementById('avisoReserva');
+    const estadoSeleccionEl = document.getElementById('estadoSeleccion');
+    const paramsURL = new URLSearchParams(window.location.search);
+    const reservaConfirmada = paramsURL.get('reservado') === '1' || window.location.hash === '#reservado';
+
+    let cartasElegidas = [];
+    const totalCartasAbanico = 11;
+
+    if (reservaConfirmada) {
+      abanicoEl.classList.add('abanico-habilitado');
+      avisoReservaEl.classList.add('desbloqueado');
+      avisoReservaEl.textContent = 'Reservación confirmada: toca hasta 3 cartas del abanico para tu lectura.';
+      estadoSeleccionEl.textContent = 'Selecciona hasta 3 cartas del abanico (Pasado, Presente y Futuro).';
+    }
+
+    function posicionarAbanico() {
+      const cartas = abanicoEl.querySelectorAll('.carta-abanico');
+      const anchoContenedor = abanicoEl.clientWidth || 700;
+      const separacion = Math.min(44, Math.max(24, (anchoContenedor - 90) / (totalCartasAbanico - 1)));
+      const centro = (totalCartasAbanico - 1) / 2;
+
+      cartas.forEach((carta, i) => {
+        const offset = i - centro;
+        const angulo = offset * 4.2;
+        const x = offset * separacion;
+        const levantada = carta.classList.contains('elegida') ? -18 : 0;
+        carta.style.transform = `translateX(${x}px) translateY(${levantada}px) rotate(${angulo}deg)`;
+        carta.style.zIndex = carta.classList.contains('elegida') ? 20 + i : i + 1;
+      });
+    }
+
+    for (let i = 0; i < totalCartasAbanico; i++) {
+      const carta = document.createElement('button');
+      carta.type = 'button';
+      carta.className = 'carta-abanico';
+      carta.setAttribute('aria-label', `Carta ${i + 1} del abanico`);
+      carta.dataset.indice = i + 1;
+
+      carta.addEventListener('click', () => {
+        if (!reservaConfirmada) {
+          estadoSeleccionEl.textContent = 'Para ver y tocar las cartas debes realizar tu reservación de $16 en la tienda...';
+          window.location.href = urlTienda;
+          return;
+        }
+
+        const numCarta = i + 1;
+        if (cartasElegidas.includes(numCarta)) {
+          cartasElegidas = cartasElegidas.filter(n => n !== numCarta);
+          carta.classList.remove('elegida');
+        } else {
+          if (cartasElegidas.length >= 3) {
+            const primera = cartasElegidas.shift();
+            const prevCarta = abanicoEl.querySelector(`.carta-abanico[data-indice="${primera}"]`);
+            if (prevCarta) prevCarta.classList.remove('elegida');
+          }
+          cartasElegidas.push(numCarta);
+          carta.classList.add('elegida');
+        }
+
+        posicionarAbanico();
+        estadoSeleccionEl.textContent = cartasElegidas.length === 0
+          ? 'Selecciona hasta 3 cartas del abanico (Pasado, Presente y Futuro).'
+          : `Cartas elegidas (${cartasElegidas.length}/3): #${cartasElegidas.join(', #')}`;
+      });
+
+      abanicoEl.appendChild(carta);
+    }
+
+    window.addEventListener('resize', posicionarAbanico);
+    posicionarAbanico();
+
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('activa'));
         document.querySelectorAll('.seccion').forEach(s => s.classList.remove('activa'));
         btn.classList.add('activa');
         document.getElementById(btn.dataset.tab).classList.add('activa');
+        if (btn.dataset.tab === 'tirada3') setTimeout(posicionarAbanico, 20);
       });
     });
   </script>
