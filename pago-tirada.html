@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pago — Tirada de 3 Cartas | El Tarot de Alabbioke</title>
+  <style>
+    :root {
+      --bg: #120f18;
+      --card: #1d1726;
+      --gold: #e5c16c;
+      --text: #f5f0e6;
+      --muted: #c7bdd4;
+      --border: rgba(229, 193, 108, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at top, #271d36, var(--bg) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+    h1 { margin: 0 0 8px; color: var(--gold); font-size: 1.7rem; text-align: center; }
+    .sub { text-align: center; color: var(--muted); font-style: italic; margin: 0 0 22px; }
+    .precio {
+      text-align: center;
+      font-size: 1.25rem;
+      color: var(--gold);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      margin-bottom: 18px;
+    }
+    label { display: block; font-size: 0.92rem; color: var(--muted); margin: 12px 0 6px; }
+    input, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #120e19;
+      color: var(--text);
+      font-family: inherit;
+    }
+    .acciones { display: grid; gap: 12px; margin-top: 20px; }
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-oro { background: var(--gold); color: #191208; }
+    .btn-borde { border: 1px solid var(--gold); color: var(--gold); background: transparent; }
+    .nota { font-size: 0.85rem; color: var(--muted); line-height: 1.5; margin-top: 18px; }
+    .volver { display: inline-block; margin-top: 16px; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <h1>Tirada de 3 Cartas</h1>
+    <p class="sub">Pasado, presente y consejo del oráculo</p>
+    <div class="precio">Precio: $16 USD <!-- Cambia el monto --></div>
+
+    <label for="nombre">Tu nombre</label>
+    <input id="nombre" type="text" placeholder="Ej. María López" />
+
+    <label for="pregunta">Tu pregunta o tema</label>
+    <textarea id="pregunta" rows="3" placeholder="Escribe brevemente qué deseas consultar..."></textarea>
+
+    <div class="acciones">
+      <!-- Reemplaza TU_ENLACE_DE_PAGO por tu link de PayPal.me, Stripe Payment Link o similar -->
+      <a id="btnPago" class="btn btn-oro" href="https://www.paypal.com/paypalme/Ayaguna79/16" target="_blank" rel="noopener">
+        Ir al pago seguro
+      </a>
+      <!-- Reemplaza TU_PAGINA_FACEBOOK por el enlace de mensajes/perfil de tu Facebook -->
+      <a id="btnFacebook" class="btn btn-borde" href="https://www.facebook.com/profile.php?id=61594104116666" target="_blank" rel="noopener">
+        Enviar pregunta y comprobante por Facebook
+      </a>
+    </div>
+
+    <p class="nota">
+      Entrega por mensaje o correo en un plazo de 24–48 horas. Al completar tu pago, envía tu nombre y captura del comprobante para agendar tu lectura.
+    </p>
+    <a class="volver" href="https://misticosuniversos.com/">← Volver a El Tarot de Alabbioke</a>
+  </main>
+
+  <script>
+    const btnFb = document.getElementById("btnFacebook");
+    const baseFb = btnFb.href;
+    function actualizarTexto() {
+      const nombre = document.getElementById("nombre").value.trim();
+      const pregunta = document.getElementById("pregunta").value.trim();
+      if (nombre || pregunta) {
+        btnFb.title = `Consulta de ${nombre || "cliente"}: ${pregunta}`;
+      }
+    }
+    document.getElementById("nombre").addEventListener("input", actualizarTexto);
+    document.getElementById("pregunta").addEventListener("input", actualizarTexto);
+  </script>
+</body>
+</html>
