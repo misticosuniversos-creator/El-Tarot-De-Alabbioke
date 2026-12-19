@@ -84,9 +84,6 @@
     <label for="nombre">Tu nombre</label>
     <input id="nombre" type="text" placeholder="Ej. María López" />
 
-    <label for="fecha-nacimiento">Fecha de nacimiento</label>
-    <input id="fecha-nacimiento" type="date" />
-
     <label for="pregunta">Tu pregunta o tema</label>
     <textarea id="pregunta" placeholder="Escribe brevemente qué deseas consultar..."></textarea>
 
@@ -98,7 +95,7 @@
     </div>
 
     <p class="nota">
-      Entrega por mensaje o correo en un plazo de 24–48 horas. Al completar tu pago, envía tu nombre, fecha de nacimiento y pregunta por WhatsApp para agendar tu lectura.
+      Entrega por mensaje o correo en un plazo de 24–48 horas. Al completar tu pago, envía tu nombre y tu pregunta por WhatsApp para agendar tu lectura.
     </p>
 
     <a class="volver" href="https://misticosuniversos.com/">← Volver a El Tarot de Alabbioke</a>
@@ -106,21 +103,18 @@
 
   <script>
     const nombreEl = document.getElementById('nombre');
-    const fechaEl = document.getElementById('fecha-nacimiento');
     const preguntaEl = document.getElementById('pregunta');
     const waEl = document.getElementById('btn-whatsapp');
     const telefono = '13055376411';
 
     function actualizarWhatsApp() {
       const nombre = nombreEl.value.trim() || 'Sin indicar';
-      const fecha = fechaEl.value || 'Sin indicar';
       const pregunta = preguntaEl.value.trim() || 'Consulta de tirada de 3 cartas';
-      const texto = `Hola, ya realicé el pago de la Tirada de 3 Cartas ($16 USD).\nNombre: ${nombre}\nFecha de nacimiento: ${fecha}\nPregunta: ${pregunta}`;
+      const texto = `Hola, ya realicé el pago de la Tirada de 3 Cartas ($16 USD).\nNombre: ${nombre}\nPregunta: ${pregunta}`;
       waEl.href = `https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`;
     }
 
     nombreEl.addEventListener('input', actualizarWhatsApp);
-    fechaEl.addEventListener('change', actualizarWhatsApp);
     preguntaEl.addEventListener('input', actualizarWhatsApp);
     actualizarWhatsApp();
   </script>
